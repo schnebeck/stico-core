@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Producer: thorsten.schnebeck@gmx.net
+  Generator: Claude Opus 5.6
+-->
+<resources>
+    <!-- Scanner -->
+    <string name="setup_camera_needed">The frame needs the camera to scan the QR code.</string>
+    <string name="setup_camera_allow">Allow camera</string>
+    <string name="setup_camera_unusable">This device has no usable camera. Enter the access data by hand.</string>
+
+    <!-- Settings pages -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_ok">OK</string>
+    <string name="overlay_calendar">Month calendar</string>
+    <string name="overlay_calendar_hint">The current month: today in a red frame, birthdays with a text marker, holidays on a red field</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_seconds_decimal">%1$.2f s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="unit_lux">%1$d lux</string>
+    <string name="slideshow_display_time">Display time per picture</string>
+    <string name="slideshow_transition">Transition</string>
+    <string name="transition_crossfade">Crossfade</string>
+    <string name="transition_dip_to_black">Dip to black</string>
+    <string name="transition_subtle_slide">Gentle slide</string>
+    <string name="slideshow_transition_time">Length of the transition</string>
+    <string name="slideshow_ken_burns">Slow zoom</string>
+    <string name="slideshow_ken_burns_hint">Moves each picture almost imperceptibly (Ken Burns effect).</string>
+    <string name="slideshow_pairs">Portraits in pairs</string>
+    <string name="slideshow_pairs_hint">Shows two portrait pictures side by side in landscape format.</string>
+    <string name="slideshow_shuffle">Random order</string>
+    <string name="slideshow_shuffle_hint">If switched off, the pictures run by the date they were taken.</string>
+    <string name="interlude_title">Pages between the photos</string>
+    <string name="interlude_every">every %1$s</string>
+    <string name="interlude_on_request">only after a tap</string>
+    <string name="interlude_quote">Quote and picture of the day</string>
+    <string name="interlude_quote_hint">The quote appears word by word on the picture of the day from Wikimedia Commons.</string>
+    <string name="interlude_time">Time a page stays</string>
+    <string name="interlude_time_hint">Then the photo comes back. Each touch starts the time again.</string>
+    <string name="appearance_layout">Layout</string>
+    <string name="appearance_layout_hint">In the photo calendar, clock, calendar and special days are beside or below the photo, whichever shows it larger.</string>
+    <string name="layout_calendar">Photo calendar</string>
+    <string name="layout_photo">Photo on the whole display</string>
+    <string name="calendar_paper">Paper</string>
+    <string name="paper_light">Light</string>
+    <string name="paper_dark">Dark</string>
+    <string name="calendar_form">Calendar</string>
+    <string name="calendar_form_hint">The day line shows all days of the month in a narrow strip below the photo. Weather and events are on the overview then.</string>
+    <string name="calendar_month_sheet">Month sheet</string>
+    <string name="calendar_day_line">Day line</string>
+    <string name="appearance_background">Background</string>
+    <string name="appearance_background_hint">Fills the area beside the picture.</string>
+    <string name="background_solid">Border colour</string>
+    <string name="background_blur">Blurred picture</string>
+    <string name="appearance_border">Border colour</string>
+    <string name="color_hex">Own colour value</string>
+    <string name="color_hex_example">Six digits, for example #1D2B3A</string>
+    <string name="color_hex_invalid">This is not a colour value like #1D2B3A.</string>
+    <string name="appearance_enhance">Improve pictures automatically</string>
+    <string name="appearance_enhance_hint">Slightly raises contrast and colours of dull pictures.</string>
+    <string name="overlay_clock">Time and date</string>
+    <string name="overlay_clock_hint">Time, below it the day of the week and the date</string>
+    <string name="overlay_weather">Weather</string>
+    <string name="overlay_weather_hint">Sky and temperature now</string>
+    <string name="overlay_birthdays">Birthdays and holidays</string>
+    <string name="overlay_birthdays_hint">The next special day, highlighted if it is today</string>
+    <string name="overlay_caption">Caption</string>
+    <string name="overlay_caption_hint">Description from the picture data</string>
+    <string name="overlay_position">%1$s: row %2$d, column %3$d</string>
+    <string name="overlay_photo_date">Month of the photo</string>
+    <string name="overlay_photo_date_hint">Appears in the place of the caption.</string>
+    <string name="photo_date_off">Off</string>
+    <string name="photo_date_without_caption">Only without a description</string>
+    <string name="photo_date_always">Always</string>
+    <string name="quotes_title">Quote of the day</string>
+    <string name="standby_schedule">Schedule</string>
+    <string name="standby_schedule_hint">Outside these times the screen turns black and dark. A tap wakes it for five minutes.</string>
+    <string name="standby_on_time">Switch on at</string>
+    <string name="standby_off_time">Switch off at</string>
+    <string name="standby_night_clock">Night clock</string>
+    <string name="standby_night_clock_hint">Shows the time faintly on the dark screen.</string>
+    <string name="standby_display_off">Switch the screen off completely at night</string>
+    <string name="standby_display_off_hint">Saves power. At night only the power key wakes it then, not a tap. In the morning it goes on by itself.</string>
+    <string name="standby_display_off_permission">For this the frame needs the permission to start from the background. It is in its settings under “Device”.</string>
+    <string name="standby_display_off_clock">Does not go together with the night clock.</string>
+    <string name="standby_display_off_light">Does not go together with the light sensor, because that one is to wake the frame in the morning.</string>
+    <string name="light_title">Light sensor</string>
+    <string name="light_enabled">Switch off in the dark</string>
+    <string name="light_enabled_hint">When the light in the room is off, the frame turns dark, too.</string>
+    <string name="light_unavailable">This device has no light sensor.</string>
+    <string name="light_now">Brightness now</string>
+    <string name="light_below">below %1$d lux</string>
+    <string name="light_above">above %1$d lux</string>
+    <string name="light_dark_threshold">Switch off when</string>
+    <string name="light_dark_delay">Switch off after</string>
+    <string name="light_bright_threshold">Switch on when</string>
+    <string name="light_bright_delay">Switch on after</string>
+    <string name="page_overview">Overview</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="overlay_time">%1$s</string>
+</resources>

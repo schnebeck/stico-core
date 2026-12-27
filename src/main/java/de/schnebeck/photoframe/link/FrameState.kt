@@ -1,0 +1,80 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.link
+
+import de.schnebeck.photoframe.domain.model.FrameSettings
+import kotlinx.serialization.Serializable
+
+/** What the frame tells one client about itself. */
+@Serializable
+data class FrameState(
+    val frame: String,
+    /** Name under which the client is listed on the frame. */
+    val client: String,
+    val role: ClientRole,
+    /** Only for managers. */
+    val control: FrameControl? = null,
+    /**
+     * Longest time until the frame notices something, because its cloud does not report changes;
+     * null if it does.
+     */
+    val looksEveryMinutes: Int? = null,
+    /** End of the night in seconds since 1970, if the frame sleeps and does not answer until then. */
+    val restsUntil: Long? = null,
+)
+
+/** What a manager can change. */
+@Serializable
+data class FrameControl(
+    val settings: FrameSettings,
+    val folders: List<FrameFolder>,
+    val hasLightSensor: Boolean = false,
+    /** Whether the frame can switch its display off and on again by itself. */
+    val canSwitchOff: Boolean = false,
+)
+
+/** A folder of the slideshow. */
+@Serializable
+data class FrameFolder(
+    /** Path in the account; the favourites have a name without a slash instead. */
+    val path: String,
+    val photoCount: Int,
+    /** Client whose photos are in this folder; null for a folder of the account. */
+    val client: String? = null,
+)
+
+/** Read-only access of a manager to the catalogue. */
+@Serializable
+data class CatalogAccess(val token: String, val password: String)
+
+/**
+ * All photos of the frame. The favourites are no folder with copies but a mark at the place where
+ * each photo is.
+ */
+@Serializable
+data class Catalog(
+    /** The photos of the slideshow. */
+    val photos: List<CatalogPhoto>,
+    /** Photos the slideshow leaves out. */
+    val hidden: List<CatalogPhoto> = emptyList(),
+    /** Photos of the clients that a manager has deleted and that the trash bin of the cloud still holds. */
+    val deleted: List<CatalogPhoto> = emptyList(),
+)
+
+@Serializable
+data class CatalogPhoto(
+    /** Also the name of the thumbnail. */
+    val id: String,
+    /** Place of the photo in the account. */
+    val path: String,
+    val folder: String,
+    val caption: String? = null,
+    /** Date and time of the exposure in the ISO format. */
+    val takenAt: String? = null,
+    val isFavorite: Boolean = false,
+    /** Client that has sent the photo; null for a photo of the account, which the frame only reads. */
+    val sender: String? = null,
+)

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Producer: thorsten.schnebeck@gmx.net
+  Generator: Claude Opus 5.6
+-->
+<resources>
+    <!-- Scanner -->
+    <string name="setup_camera_needed">Zum Scannen des QR-Codes braucht der Rahmen die Kamera.</string>
+    <string name="setup_camera_allow">Kamera erlauben</string>
+    <string name="setup_camera_unusable">Dieses Gerät hat keine nutzbare Kamera. Gib die Zugangsdaten von Hand ein.</string>
+
+    <!-- Settings pages -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_ok">OK</string>
+    <string name="overlay_calendar">Monatskalender</string>
+    <string name="overlay_calendar_hint">Der laufende Monat: heute im roten Rahmen, Geburtstage mit Textmarker, Feiertage auf rotem Feld</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_seconds_decimal">%1$.2f s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="unit_lux">%1$d Lux</string>
+    <string name="slideshow_display_time">Anzeigedauer pro Bild</string>
+    <string name="slideshow_transition">Übergang</string>
+    <string name="transition_crossfade">Überblenden</string>
+    <string name="transition_dip_to_black">Über Schwarz</string>
+    <string name="transition_subtle_slide">Sanft schieben</string>
+    <string name="slideshow_transition_time">Dauer des Übergangs</string>
+    <string name="slideshow_ken_burns">Langsamer Zoom</string>
+    <string name="slideshow_ken_burns_hint">Bewegt jedes Bild kaum merklich (Ken-Burns-Effekt).</string>
+    <string name="slideshow_pairs">Hochkantbilder paarweise</string>
+    <string name="slideshow_pairs_hint">Zeigt im Querformat zwei Hochkantbilder nebeneinander.</string>
+    <string name="slideshow_shuffle">Zufällige Reihenfolge</string>
+    <string name="slideshow_shuffle_hint">Ausgeschaltet laufen die Bilder nach Aufnahmedatum.</string>
+    <string name="interlude_title">Seiten zwischen den Fotos</string>
+    <string name="interlude_every">alle %1$s</string>
+    <string name="interlude_on_request">nur auf Tippen</string>
+    <string name="interlude_quote">Spruch und Bild des Tages</string>
+    <string name="interlude_quote_hint">Der Spruch erscheint Wort für Wort auf dem Bild des Tages von Wikimedia Commons.</string>
+    <string name="interlude_time">Anzeigedauer einer Seite</string>
+    <string name="interlude_time_hint">Danach erscheint wieder das Foto. Jede Berührung beginnt die Zeit von vorn.</string>
+    <string name="appearance_layout">Ansicht</string>
+    <string name="appearance_layout_hint">Im Fotokalender stehen Uhr, Kalender und besondere Tage neben oder unter dem Foto, je nachdem, wie es größer erscheint.</string>
+    <string name="layout_calendar">Fotokalender</string>
+    <string name="layout_photo">Foto auf dem ganzen Bildschirm</string>
+    <string name="calendar_paper">Papier</string>
+    <string name="paper_light">Hell</string>
+    <string name="paper_dark">Dunkel</string>
+    <string name="calendar_form">Kalender</string>
+    <string name="calendar_form_hint">Die Tagesleiste zeigt alle Tage des Monats in einem schmalen Streifen unter dem Foto. Wetter und Ereignisse stehen dann im Überblick.</string>
+    <string name="calendar_month_sheet">Monatsblatt</string>
+    <string name="calendar_day_line">Tagesleiste</string>
+    <string name="appearance_background">Hintergrund</string>
+    <string name="appearance_background_hint">Füllt die Fläche neben dem Bild.</string>
+    <string name="background_solid">Randfarbe</string>
+    <string name="background_blur">Weichgezeichnetes Bild</string>
+    <string name="appearance_border">Randfarbe</string>
+    <string name="color_hex">Eigener Farbwert</string>
+    <string name="color_hex_example">Sechs Stellen, zum Beispiel #1D2B3A</string>
+    <string name="color_hex_invalid">Das ist kein Farbwert wie #1D2B3A.</string>
+    <string name="appearance_enhance">Bilder automatisch verbessern</string>
+    <string name="appearance_enhance_hint">Hebt bei flauen Bildern Kontrast und Farben leicht an.</string>
+    <string name="overlay_clock">Uhrzeit und Datum</string>
+    <string name="overlay_clock_hint">Uhrzeit, darunter Wochentag und Datum</string>
+    <string name="overlay_weather">Wetter</string>
+    <string name="overlay_weather_hint">Wetterlage und Temperatur jetzt</string>
+    <string name="overlay_birthdays">Geburtstage und Feiertage</string>
+    <string name="overlay_birthdays_hint">Der nächste besondere Tag, heute hervorgehoben</string>
+    <string name="overlay_caption">Bildunterschrift</string>
+    <string name="overlay_caption_hint">Beschreibung aus den Bilddaten</string>
+    <string name="overlay_position">%1$s: Zeile %2$d, Spalte %3$d</string>
+    <string name="overlay_photo_date">Aufnahmemonat</string>
+    <string name="overlay_photo_date_hint">Erscheint an der Stelle der Bildunterschrift.</string>
+    <string name="photo_date_off">Aus</string>
+    <string name="photo_date_without_caption">Nur ohne Beschreibung</string>
+    <string name="photo_date_always">Immer</string>
+    <string name="quotes_title">Spruch des Tages</string>
+    <string name="standby_schedule">Zeitplan</string>
+    <string name="standby_schedule_hint">Außerhalb der Zeiten wird der Bildschirm schwarz und dunkel. Ein Tipp weckt ihn für fünf Minuten.</string>
+    <string name="standby_on_time">Einschalten um</string>
+    <string name="standby_off_time">Ausschalten um</string>
+    <string name="standby_night_clock">Nachtuhr</string>
+    <string name="standby_night_clock_hint">Zeigt im dunklen Bildschirm schwach die Uhrzeit.</string>
+    <string name="standby_display_off">Bildschirm nachts ganz ausschalten</string>
+    <string name="standby_display_off_hint">Spart Strom. Nachts weckt ihn dann nur die Einschalttaste, kein Tippen. Morgens geht er von selbst an.</string>
+    <string name="standby_display_off_permission">Dafür braucht der Rahmen die Erlaubnis zum Start aus dem Hintergrund. Sie steht in seinen Einstellungen unter „Gerät“.</string>
+    <string name="standby_display_off_clock">Geht nicht zusammen mit der Nachtuhr.</string>
+    <string name="standby_display_off_light">Geht nicht zusammen mit dem Lichtsensor, denn der soll den Rahmen am Morgen wecken.</string>
+    <string name="light_title">Lichtsensor</string>
+    <string name="light_enabled">Bei Dunkelheit ausschalten</string>
+    <string name="light_enabled_hint">Ist das Licht im Raum aus, wird auch der Rahmen dunkel.</string>
+    <string name="light_unavailable">Dieses Gerät hat keinen Lichtsensor.</string>
+    <string name="light_now">Helligkeit jetzt</string>
+    <string name="light_below">unter %1$d Lux</string>
+    <string name="light_above">über %1$d Lux</string>
+    <string name="light_dark_threshold">Ausschalten bei</string>
+    <string name="light_dark_delay">Ausschalten nach</string>
+    <string name="light_bright_threshold">Einschalten bei</string>
+    <string name="light_bright_delay">Einschalten nach</string>
+    <string name="page_overview">Überblick</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="overlay_time">%1$s Uhr</string>
+</resources>

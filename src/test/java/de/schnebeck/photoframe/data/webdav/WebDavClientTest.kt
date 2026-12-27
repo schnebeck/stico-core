@@ -1,0 +1,109 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.data.webdav
+
+import de.schnebeck.photoframe.data.net.HttpStatusException
+import de.schnebeck.photoframe.domain.model.FrameCredentials
+import kotlinx.coroutines.runBlocking
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import okhttp3.Credentials
+import okhttp3.OkHttpClient
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.kxml2.io.KXmlParser
+
+class WebDavClientTest {
+    private val server = MockWebServer()
+    private val client = WebDavClient(OkHttpClient(), PropfindParser { KXmlParser() })
+    private lateinit var credentials: FrameCredentials
+
+    @BeforeEach
+    fun start() {
+        server.start()
+        credentials = FrameCredentials(server.url("/cloud").toString(), "frame", "secret")
+    }
+
+    @AfterEach
+    fun stop() = server.close()
+
+    private fun response(name: String, type: String, properties: String = "") = """
+        <d:response><d:href>/cloud/remote.php/dav/files/frame/$name</d:href><d:propstat><d:prop>
+        <d:getetag>"e-$name"</d:getetag><d:getcontenttype>$type</d:getcontenttype>$properties
+        </d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>"""
+
+    private fun enqueue(content: String) {
+        val body = """<d:multistatus xmlns:d="DAV:">$content</d:multistatus>"""
+        server.enqueue(MockResponse(code = 207, body = body))
+    }
+
+    @Test
+    fun `asks for the folder etag with depth 0`() = runBlocking {
+        enqueue(response("My%20Folder", "", "<d:resourcetype><d:collection/></d:resourcetype>"))
+        assertEquals("e-My%20Folder", client.folderEtag(credentials, "/My Folder"))
+        val request = server.takeRequest()
+        assertEquals("PROPFIND", request.method)
+        assertEquals("0", request.headers["Depth"])
+        assertEquals("/cloud/remote.php/dav/files/frame/My%20Folder", request.url.encodedPath)
+        assertEquals(Credentials.basic("frame", "secret"), request.headers["Authorization"])
+        val body = request.body!!.utf8()
+        assertTrue("<oc:etag/>" in body && "<d:getetag/>" in body)
+    }
+
+    @Test
+    fun `lists only supported images`() = runBlocking {
+        enqueue(
+            response("A", "", "<d:resourcetype><d:collection/></d:resourcetype>") +
+                response("A/1%2B1.jpg", "image/jpeg") +
+                response("A/2.png", "image/png") +
+                response("A/3.webp", "image/webp") +
+                response("A/4.gif", "image/gif") +
+                response("A/quotes.txt", "text/plain"),
+        )
+        val images = client.images(credentials, "/A")
+        assertEquals(listOf("/A/1+1.jpg", "/A/2.png", "/A/3.webp"), images.map { it.path })
+        assertEquals("1", server.takeRequest().headers["Depth"])
+    }
+
+    @Test
+    fun `reports the status of a refused request`() {
+        server.enqueue(MockResponse(code = 401))
+        val error = assertThrows(HttpStatusException::class.java) {
+            runBlocking { client.folderEtag(credentials, "/A") }
+        }
+        assertEquals(401, error.code)
+    }
+
+    @Test
+    fun `paths outside the files endpoint are ignored`() {
+        val locator = DavLocator(credentials)
+        assertNull(locator.pathOf("/other/place.jpg"))
+        assertEquals("/A/b c.jpg", locator.pathOf(locator.urlFor("/A/b c.jpg").toString()))
+    }
+
+    @Test
+    fun `finds the birthday calendars of the account`() = runBlocking {
+        val home = "/cloud/remote.php/dav/calendars/frame/"
+        val names = listOf("", "personal/", "contact_birthdays/", "contact_birthdays_shared_by_anna/", "inbox/")
+        enqueue(
+            names.joinToString("") { name ->
+                """<d:response><d:href>$home$name</d:href><d:propstat><d:prop><d:resourcetype><d:collection/>
+                </d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>"""
+            },
+        )
+        val expected = listOf("contact_birthdays/", "contact_birthdays_shared_by_anna/")
+            .map { server.url("$home$it?export").toString() }
+        assertEquals(expected, client.birthdayCalendars(credentials))
+        val request = server.takeRequest()
+        assertEquals(home, request.url.encodedPath)
+        assertEquals("1", request.headers["Depth"])
+    }
+}

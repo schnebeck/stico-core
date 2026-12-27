@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Licensing of files that cannot carry a comment header.
+
+version = 1
+
+[[annotations]]
+path = ["**.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "(C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["src/main/res/raw/isrg_root_x*.pem"]
+precedence = "override"
+SPDX-FileCopyrightText = "Internet Security Research Group"
+SPDX-License-Identifier = "LicenseRef-Public-Certificate"

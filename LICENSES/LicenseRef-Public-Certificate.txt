@@ -1,0 +1,3 @@
+Public root certificates of the certificate authority Let's Encrypt, published by the
+Internet Security Research Group at https://letsencrypt.org/certificates/ for use in trust
+stores. The files are unmodified copies and contain no program code.
