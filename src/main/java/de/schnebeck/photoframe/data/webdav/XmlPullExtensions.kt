@@ -24,7 +24,7 @@ internal fun XmlPullParser.isNextcloud(name: String): Boolean =
  * Calls [onChild] for each direct child element of the current element. The callback has to consume
  * the child up to its end tag, either with nextText or with [skipElement].
  */
-internal inline fun XmlPullParser.forEachChild(onChild: () -> Unit) {
+inline fun XmlPullParser.forEachChild(onChild: () -> Unit) {
     val parentDepth = depth
     while (true) {
         when (next()) {
@@ -36,7 +36,7 @@ internal inline fun XmlPullParser.forEachChild(onChild: () -> Unit) {
 }
 
 /** Moves to the end tag of the current element. */
-internal fun XmlPullParser.skipElement() {
+fun XmlPullParser.skipElement() {
     val startDepth = depth
     while (true) {
         when (next()) {

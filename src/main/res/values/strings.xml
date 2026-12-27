@@ -36,6 +36,8 @@
     <string name="interlude_title">Seiten zwischen den Fotos</string>
     <string name="interlude_every">alle %1$s</string>
     <string name="interlude_on_request">nur auf Tippen</string>
+    <string name="interlude_news">Nachrichten</string>
+    <string name="interlude_news_hint">Schlagzeilen aus Politik und Gesellschaft von tagesschau.de und spiegel.de, dazu Meldungen aus dem Bundesland des gewählten Ortes.</string>
     <string name="interlude_quote">Spruch und Bild des Tages</string>
     <string name="interlude_quote_hint">Der Spruch erscheint Wort für Wort auf dem Bild des Tages von Wikimedia Commons.</string>
     <string name="interlude_time">Anzeigedauer einer Seite</string>
@@ -75,6 +77,7 @@
     <string name="photo_date_off">Aus</string>
     <string name="photo_date_without_caption">Nur ohne Beschreibung</string>
     <string name="photo_date_always">Immer</string>
+    <string name="news_title">Nachrichten</string>
     <string name="quotes_title">Spruch des Tages</string>
     <string name="standby_schedule">Zeitplan</string>
     <string name="standby_schedule_hint">Außerhalb der Zeiten wird der Bildschirm schwarz und dunkel. Ein Tipp weckt ihn für fünf Minuten.</string>

@@ -36,6 +36,8 @@
     <string name="interlude_title">Pages between the photos</string>
     <string name="interlude_every">every %1$s</string>
     <string name="interlude_on_request">only after a tap</string>
+    <string name="interlude_news">News</string>
+    <string name="interlude_news_hint">German headlines about politics and people from tagesschau.de and spiegel.de, and reports from the federal state of the chosen place.</string>
     <string name="interlude_quote">Quote and picture of the day</string>
     <string name="interlude_quote_hint">The quote appears word by word on the picture of the day from Wikimedia Commons.</string>
     <string name="interlude_time">Time a page stays</string>
@@ -75,6 +77,7 @@
     <string name="photo_date_off">Off</string>
     <string name="photo_date_without_caption">Only without a description</string>
     <string name="photo_date_always">Always</string>
+    <string name="news_title">News</string>
     <string name="quotes_title">Quote of the day</string>
     <string name="standby_schedule">Schedule</string>
     <string name="standby_schedule_hint">Outside these times the screen turns black and dark. A tap wakes it for five minutes.</string>

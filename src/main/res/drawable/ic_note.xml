@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Producer: thorsten.schnebeck@gmx.net
+  Generator: Claude Opus 5.6
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M4,3h16v12l-6,6h-10zM7,7v1.8h10v-1.8zM7,10.8v1.8h10v-1.8zM7,14.6v1.8h5v-1.8zM13.5,18.4l4,-4h-4z" />
+</vector>

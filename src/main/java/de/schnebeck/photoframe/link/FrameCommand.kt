@@ -55,6 +55,18 @@ sealed interface FrameCommand {
             get() = WAITING_TIME
     }
 
+    /** Puts a note on the display, where it stays until somebody has read it. */
+    @Serializable
+    @SerialName("leave-note")
+    data class LeaveNote(
+        /** Chosen by the client, who recognises its note by it in the [FrameState]. */
+        val id: String,
+        val text: String,
+    ) : FrameCommand {
+        override val needsManager: Boolean
+            get() = false
+    }
+
     /** Fields to change, in the form of [SettingsPatch]. All others keep their values. */
     @Serializable
     @SerialName("change-settings")
@@ -113,6 +125,9 @@ enum class Outcome {
     /** The frame does not have this photo, or has nothing to show on this page. */
     NOT_FOUND,
     NOT_ALLOWED,
+
+    /** Too many notes of this client are still unread. */
+    FULL,
     EXPIRED,
     FAILED,
 }

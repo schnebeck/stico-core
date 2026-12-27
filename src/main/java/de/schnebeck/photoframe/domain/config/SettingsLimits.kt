@@ -38,6 +38,7 @@ object SettingsLimits {
     private fun apply(interludes: InterludeSettings) = interludes.copy(
         overviewMinutes = closest(interludes.overviewMinutes, InterludeSettings.INTERVAL_MINUTES_CHOICES),
         weatherMinutes = closest(interludes.weatherMinutes, InterludeSettings.INTERVAL_MINUTES_CHOICES),
+        newsMinutes = closest(interludes.newsMinutes, InterludeSettings.INTERVAL_MINUTES_CHOICES),
         quoteMinutes = closest(interludes.quoteMinutes, InterludeSettings.INTERVAL_MINUTES_CHOICES),
         pageSeconds = closest(interludes.pageSeconds, InterludeSettings.PAGE_SECONDS_CHOICES),
     )

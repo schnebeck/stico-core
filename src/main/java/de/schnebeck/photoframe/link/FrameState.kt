@@ -24,6 +24,19 @@ data class FrameState(
     val looksEveryMinutes: Int? = null,
     /** End of the night in seconds since 1970, if the frame sleeps and does not answer until then. */
     val restsUntil: Long? = null,
+    /** Notes of this client that the frame has received, the latest first. */
+    val notes: List<NoteState> = emptyList(),
+)
+
+/** What has become of a note. */
+@Serializable
+data class NoteState(
+    val id: String,
+    val text: String,
+    /** Arrival in the cloud in seconds since 1970. */
+    val receivedAt: Long,
+    /** Time of the tap that has confirmed it, in seconds since 1970; null while it is unread. */
+    val readAt: Long? = null,
 )
 
 /** What a manager can change. */

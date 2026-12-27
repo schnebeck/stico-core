@@ -14,12 +14,20 @@ import de.schnebeck.photoframe.ui.settings.rows.GroupTitle
 import de.schnebeck.photoframe.ui.settings.rows.SliderRow
 import de.schnebeck.photoframe.ui.settings.rows.SwitchRow
 
-/** How often overview, weather and quote appear between the photos, and how long a page stays. */
+/** How often overview, weather, news and quote appear between the photos, and how long a page stays. */
 @Composable
 fun InterludeSection(interludes: InterludeSettings, onChange: (InterludeSettings) -> Unit) {
     GroupTitle(stringResource(R.string.interlude_title))
     IntervalRow(R.string.page_overview, Interlude.OVERVIEW, interludes, onChange)
     IntervalRow(R.string.overlay_weather, Interlude.WEATHER, interludes, onChange)
+    SwitchRow(
+        title = stringResource(R.string.interlude_news),
+        hint = stringResource(R.string.interlude_news_hint),
+        isChecked = interludes.hasNews,
+    ) { isOn -> onChange(interludes.copy(hasNews = isOn)) }
+    if (interludes.hasNews) {
+        IntervalRow(R.string.news_title, Interlude.NEWS, interludes, onChange)
+    }
     SwitchRow(
         title = stringResource(R.string.interlude_quote),
         hint = stringResource(R.string.interlude_quote_hint),

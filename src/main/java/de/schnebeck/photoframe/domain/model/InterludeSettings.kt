@@ -11,6 +11,7 @@ import kotlinx.serialization.Serializable
 enum class Interlude {
     OVERVIEW,
     WEATHER,
+    NEWS,
     QUOTE,
 }
 
@@ -19,30 +20,42 @@ enum class Interlude {
 data class InterludeSettings(
     val overviewMinutes: Int = DEFAULT_OVERVIEW_MINUTES,
     val weatherMinutes: Int = DEFAULT_WEATHER_MINUTES,
+    val newsMinutes: Int = DEFAULT_NEWS_MINUTES,
     val quoteMinutes: Int = DEFAULT_QUOTE_MINUTES,
     /** Without it, quote and picture of the day are neither loaded nor offered. */
     val hasQuote: Boolean = true,
+    /** Without it, no headlines are loaded or offered. */
+    val hasNews: Boolean = true,
     /** Time a page stays without a touch. */
     val pageSeconds: Int = DEFAULT_PAGE_SECONDS,
 ) {
     fun minutes(kind: Interlude): Int = when (kind) {
         Interlude.OVERVIEW -> overviewMinutes
         Interlude.WEATHER -> weatherMinutes
+        Interlude.NEWS -> newsMinutes
         Interlude.QUOTE -> quoteMinutes
     }
 
     fun with(kind: Interlude, minutes: Int): InterludeSettings = when (kind) {
         Interlude.OVERVIEW -> copy(overviewMinutes = minutes)
         Interlude.WEATHER -> copy(weatherMinutes = minutes)
+        Interlude.NEWS -> copy(newsMinutes = minutes)
         Interlude.QUOTE -> copy(quoteMinutes = minutes)
     }
 
-    fun isAutomatic(kind: Interlude): Boolean =
-        minutes(kind) != ON_REQUEST && (kind != Interlude.QUOTE || hasQuote)
+    fun isAutomatic(kind: Interlude): Boolean = minutes(kind) != ON_REQUEST && isOffered(kind)
+
+    /** Pages with texts of others can be switched off. */
+    private fun isOffered(kind: Interlude): Boolean = when (kind) {
+        Interlude.OVERVIEW, Interlude.WEATHER -> true
+        Interlude.NEWS -> hasNews
+        Interlude.QUOTE -> hasQuote
+    }
 
     companion object {
         const val DEFAULT_OVERVIEW_MINUTES = 10
         const val DEFAULT_WEATHER_MINUTES = 15
+        const val DEFAULT_NEWS_MINUTES = 20
         const val DEFAULT_QUOTE_MINUTES = 60
         const val DEFAULT_PAGE_SECONDS = 45
 
