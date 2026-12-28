@@ -18,6 +18,7 @@ import java.util.Locale
  *                                        /replies/        written by the frame, emptied by the client
  *                       /catalog/index.json               all photos of the frame, the hidden and deleted ones too
  *                               /thumbs/                  a small picture of each photo
+ *                       /probe.json                       written and removed by the frame to hear the report
  *
  * The link of a client leads to the folder of this client and nowhere else. A manager has a second
  * link that can only read the catalogue.
@@ -33,6 +34,7 @@ object LinkLayout {
     const val CATALOG = "catalog"
     const val INDEX_FILE = "index.json"
     const val THUMBS = "thumbs"
+    const val PROBE_FILE = "probe.json"
 
     const val MAX_DOCUMENT_BYTES = 256L * 1024L
     const val MAX_INDEX_BYTES = 16L * 1024L * 1024L

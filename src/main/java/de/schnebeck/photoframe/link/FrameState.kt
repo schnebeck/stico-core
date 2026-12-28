@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.link
 
 import de.schnebeck.photoframe.domain.model.FrameSettings
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /** What the frame tells one client about itself. */
@@ -22,11 +23,29 @@ data class FrameState(
      * null if it does.
      */
     val looksEveryMinutes: Int? = null,
+    /** Why the cloud does not report changes; null if it does or if the frame does not know the reason. */
+    val reportGap: ReportGap? = null,
     /** End of the night in seconds since 1970, if the frame sleeps and does not answer until then. */
     val restsUntil: Long? = null,
     /** Notes of this client that the frame has received, the latest first. */
     val notes: List<NoteState> = emptyList(),
 )
+
+/** What keeps the app "Client Push" from reporting changes to the frame. */
+@Serializable
+enum class ReportGap {
+    /** The cloud names no address for it: it is not installed or not set up. */
+    @SerialName("missing")
+    MISSING,
+
+    /** The cloud names an address, but the frame cannot log in there. */
+    @SerialName("unanswered")
+    UNANSWERED,
+
+    /** The login works, but the change of a file is not reported. */
+    @SerialName("mute")
+    MUTE,
+}
 
 /** What has become of a note. */
 @Serializable
