@@ -146,6 +146,7 @@ fun overlayTexts(kind: OverlayKind): Pair<Int, Int> = when (kind) {
     OverlayKind.CALENDAR -> R.string.overlay_calendar to R.string.overlay_calendar_hint
     OverlayKind.WEATHER -> R.string.overlay_weather to R.string.overlay_weather_hint
     OverlayKind.BIRTHDAYS -> R.string.overlay_birthdays to R.string.overlay_birthdays_hint
+    OverlayKind.COUNTER -> R.string.overlay_counter to R.string.overlay_counter_hint
     OverlayKind.CAPTION -> R.string.overlay_caption to R.string.overlay_caption_hint
 }
 

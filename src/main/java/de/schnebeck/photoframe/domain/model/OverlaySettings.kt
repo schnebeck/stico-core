@@ -13,6 +13,9 @@ enum class OverlayKind {
     CALENDAR,
     WEATHER,
     BIRTHDAYS,
+
+    /** Number of the photo in its round. */
+    COUNTER,
     CAPTION,
 }
 
@@ -49,6 +52,7 @@ data class OverlaySettings(
     val calendar: OverlayPlacement = OverlayPlacement(true, OverlayPosition.TOP_START),
     val weather: OverlayPlacement = OverlayPlacement(true, OverlayPosition.TOP_END),
     val birthdays: OverlayPlacement = OverlayPlacement(true, OverlayPosition.BOTTOM_START),
+    val counter: OverlayPlacement = OverlayPlacement(false, OverlayPosition.BOTTOM_END),
     val caption: OverlayPlacement = OverlayPlacement(true, OverlayPosition.BOTTOM_CENTER),
     val photoDate: PhotoDateMode = PhotoDateMode.WITHOUT_CAPTION,
 ) {
@@ -57,6 +61,7 @@ data class OverlaySettings(
         OverlayKind.CALENDAR -> calendar
         OverlayKind.WEATHER -> weather
         OverlayKind.BIRTHDAYS -> birthdays
+        OverlayKind.COUNTER -> counter
         OverlayKind.CAPTION -> caption
     }
 
@@ -66,6 +71,7 @@ data class OverlaySettings(
         calendar = calendar.copy(enabled = false),
         weather = weather.copy(enabled = false),
         birthdays = birthdays.copy(enabled = false),
+        counter = counter.copy(enabled = false),
     )
 
     fun with(kind: OverlayKind, placement: OverlayPlacement): OverlaySettings = when (kind) {
@@ -73,6 +79,7 @@ data class OverlaySettings(
         OverlayKind.CALENDAR -> copy(calendar = placement)
         OverlayKind.WEATHER -> copy(weather = placement)
         OverlayKind.BIRTHDAYS -> copy(birthdays = placement)
+        OverlayKind.COUNTER -> copy(counter = placement)
         OverlayKind.CAPTION -> copy(caption = placement)
     }
 }
