@@ -27,6 +27,13 @@ fun InterludeSection(interludes: InterludeSettings, onChange: (InterludeSettings
     ) { isOn -> onChange(interludes.copy(hasNews = isOn)) }
     if (interludes.hasNews) {
         IntervalRow(R.string.news_title, Interlude.NEWS, interludes, onChange)
+        SliderRow(
+            title = stringResource(R.string.interlude_news_time),
+            values = InterludeSettings.NEWS_SECONDS_CHOICES,
+            selected = interludes.newsSeconds,
+            label = { stringResource(R.string.duration_seconds, it) },
+            hint = stringResource(R.string.interlude_news_time_hint),
+        ) { seconds -> onChange(interludes.copy(newsSeconds = seconds)) }
     }
     SwitchRow(
         title = stringResource(R.string.interlude_quote),

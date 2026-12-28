@@ -28,6 +28,8 @@ data class InterludeSettings(
     val hasNews: Boolean = true,
     /** Time a page stays without a touch. */
     val pageSeconds: Int = DEFAULT_PAGE_SECONDS,
+    /** Time each part of the news stays if it has appeared by itself; a few headlines are read quickly. */
+    val newsSeconds: Int = DEFAULT_NEWS_SECONDS,
 ) {
     fun minutes(kind: Interlude): Int = when (kind) {
         Interlude.OVERVIEW -> overviewMinutes
@@ -58,10 +60,12 @@ data class InterludeSettings(
         const val DEFAULT_NEWS_MINUTES = 20
         const val DEFAULT_QUOTE_MINUTES = 60
         const val DEFAULT_PAGE_SECONDS = 45
+        const val DEFAULT_NEWS_SECONDS = 15
 
         /** The page never appears by itself, only after a tap. */
         const val ON_REQUEST = 0
         val INTERVAL_MINUTES_CHOICES = listOf(ON_REQUEST, 5, 10, 15, 20, 30, 60, 120, 240)
         val PAGE_SECONDS_CHOICES = listOf(20, 30, 45, 60, 90, 120)
+        val NEWS_SECONDS_CHOICES = listOf(10, 15, 20, 25, 30, 45, 60)
     }
 }

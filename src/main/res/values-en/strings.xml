@@ -38,6 +38,8 @@
     <string name="interlude_on_request">only after a tap</string>
     <string name="interlude_news">News</string>
     <string name="interlude_news_hint">German headlines about politics and people from tagesschau.de and spiegel.de, and reports from the federal state of the chosen place.</string>
+    <string name="interlude_news_time">Time the news stay</string>
+    <string name="interlude_news_time_hint">Each part stays this long when the news appear by themselves.</string>
     <string name="interlude_quote">Quote and picture of the day</string>
     <string name="interlude_quote_hint">The quote appears word by word on the picture of the day from Bing.</string>
     <string name="interlude_time">Time a page stays</string>

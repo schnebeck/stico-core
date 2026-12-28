@@ -41,6 +41,7 @@ object SettingsLimits {
         newsMinutes = closest(interludes.newsMinutes, InterludeSettings.INTERVAL_MINUTES_CHOICES),
         quoteMinutes = closest(interludes.quoteMinutes, InterludeSettings.INTERVAL_MINUTES_CHOICES),
         pageSeconds = closest(interludes.pageSeconds, InterludeSettings.PAGE_SECONDS_CHOICES),
+        newsSeconds = closest(interludes.newsSeconds, InterludeSettings.NEWS_SECONDS_CHOICES),
     )
 
     private fun apply(standby: StandbySettings) = standby.copy(
