@@ -20,7 +20,7 @@ import sys
 
 DICTIONARY = pathlib.Path("/usr/share/dict/ngerman")
 PROGRAM_SUFFIXES = {".kt", ".kts", ".java", ".py", ".pro", ".sh"}
-GERMAN_FILES = ("**/src/main/res/values/strings.xml", "README.md", "docs/*.md")
+GERMAN_FILES = ("**/src/main/res/values/strings.xml", "README.de.md", "docs/*.md")
 SKIPPED_FOLDERS = {"build", ".gradle", ".git", ".kotlin", "dist"}
 REPLACEMENTS = {"ae": "\u00e4", "oe": "\u00f6", "ue": "\u00fc", "ss": "\u00df"}
 FLAG = re.compile(r"l10n: [a-z]{2}\b")
