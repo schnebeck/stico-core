@@ -39,7 +39,7 @@
     <string name="interlude_news">News</string>
     <string name="interlude_news_hint">German headlines about politics and people from tagesschau.de and spiegel.de, and reports from the federal state of the chosen place.</string>
     <string name="interlude_quote">Quote and picture of the day</string>
-    <string name="interlude_quote_hint">The quote appears word by word on the picture of the day from Wikimedia Commons.</string>
+    <string name="interlude_quote_hint">The quote appears word by word on the picture of the day from Bing.</string>
     <string name="interlude_time">Time a page stays</string>
     <string name="interlude_time_hint">Then the photo comes back. Each touch starts the time again.</string>
     <string name="appearance_layout">Layout</string>

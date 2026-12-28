@@ -39,7 +39,7 @@
     <string name="interlude_news">Nachrichten</string>
     <string name="interlude_news_hint">Schlagzeilen aus Politik und Gesellschaft von tagesschau.de und spiegel.de, dazu Meldungen aus dem Bundesland des gewählten Ortes.</string>
     <string name="interlude_quote">Spruch und Bild des Tages</string>
-    <string name="interlude_quote_hint">Der Spruch erscheint Wort für Wort auf dem Bild des Tages von Wikimedia Commons.</string>
+    <string name="interlude_quote_hint">Der Spruch erscheint Wort für Wort auf dem Bild des Tages von Bing.</string>
     <string name="interlude_time">Anzeigedauer einer Seite</string>
     <string name="interlude_time_hint">Danach erscheint wieder das Foto. Jede Berührung beginnt die Zeit von vorn.</string>
     <string name="appearance_layout">Ansicht</string>
