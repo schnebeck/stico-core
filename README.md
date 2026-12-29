@@ -1,10 +1,10 @@
 <p align="right"><a href="README.de.md">Deutsch</a></p>
 
-# photo-frame-core
+# stico-core
 
-Library shared by the [Photo Frame for Nextcloud](https://github.com/schnebeck/photo-frame) and its
-[Frame Companion](https://github.com/schnebeck/photo-frame-companion). Both include it as a Git submodule in the folder
-`core`. It is not an app of its own.
+Library shared by [Stico Photo Frame](https://github.com/schnebeck/stico-photo-frame) and [Stico Frame
+Control](https://github.com/schnebeck/stico-frame-control). Both include it as a Git submodule in the folder `core`.
+It is not an app of its own.
 
 | Package | Contents |
 | --- | --- |
@@ -19,7 +19,7 @@ therefore updates the submodule in both apps.
 The library is built and tested with one of the two apps:
 
 ```sh
-./gradlew -Pphotoframe.core=../photo-frame-core :core:testDebugUnitTest
+./gradlew -Pphotoframe.core=../stico-core :core:testDebugUnitTest
 ```
 
 It also holds the versions of all dependencies (`gradle/libs.versions.toml`) and the check of spelling and character set

@@ -1,10 +1,11 @@
 <p align="right"><a href="README.md">English</a></p>
 
-# photo-frame-core
+# stico-core
 
-Programmteile, die der [Fotorahmen für Nextcloud](https://github.com/schnebeck/photo-frame/blob/main/README.de.md) und der
-[Rahmen-Begleiter](https://github.com/schnebeck/photo-frame-companion/blob/main/README.de.md) gemeinsam nutzen. Beide
-Apps binden dieses Projekt als Git-Submodul im Ordner `core` ein. Allein lässt es sich nicht starten.
+Programmteile, die der Fotorahmen [Stico Photo
+Frame](https://github.com/schnebeck/stico-photo-frame/blob/main/README.de.md) und [Stico Frame
+Control](https://github.com/schnebeck/stico-frame-control/blob/main/README.de.md) gemeinsam nutzen. Beide Apps binden
+dieses Projekt als Git-Submodul im Ordner `core` ein. Allein lässt es sich nicht starten.
 
 | Paket | Inhalt |
 | --- | --- |
@@ -19,7 +20,7 @@ Rahmen und Handy verstehen sich nur, wenn beide auf demselben Stand sind. Wer et
 Gebaut und getestet wird aus einer der beiden Apps heraus:
 
 ```sh
-./gradlew -Pphotoframe.core=../photo-frame-core :core:testDebugUnitTest
+./gradlew -Pphotoframe.core=../stico-core :core:testDebugUnitTest
 ```
 
 Auch die Versionen aller Abhängigkeiten (`gradle/libs.versions.toml`) und das Prüfprogramm für Umlaute und Zeichensatz
