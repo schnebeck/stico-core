@@ -15,7 +15,9 @@ import de.schnebeck.photoframe.data.webdav.PropfindParser
 import java.io.File
 import java.net.HttpURLConnection
 import java.time.Instant
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runInterruptible
 import okhttp3.Credentials
 import okhttp3.HttpUrl
@@ -112,7 +114,25 @@ class DavFolder(
         }
     }
 
-    private suspend fun <T> call(request: Request.Builder, read: (Response) -> T): T =
+    /**
+     * The cloud locks a file while somebody reads or writes it. As soon as a file appears, the other
+     * device may ask for it, so a lock is not a refusal: it is gone after a moment.
+     */
+    private suspend fun <T> call(request: Request.Builder, read: (Response) -> T): T {
+        repeat(LOCK_PATIENCE) {
+            try {
+                return callOnce(request, read)
+            } catch (e: HttpStatusException) {
+                if (e.code != HTTP_LOCKED) {
+                    throw e
+                }
+            }
+            delay(LOCK_PAUSE)
+        }
+        return callOnce(request, read)
+    }
+
+    private suspend fun <T> callOnce(request: Request.Builder, read: (Response) -> T): T =
         runInterruptible(Dispatchers.IO) { http.newCall(request.build()).execute().use(read) }
 
     private fun request(path: String): Request.Builder = Request.Builder()
@@ -143,6 +163,11 @@ class DavFolder(
     }
 
     companion object {
+        private const val HTTP_LOCKED = 423
+
+        /** Attempts before the last one, whose answer counts whatever it is. */
+        private const val LOCK_PATIENCE = 5
+        private val LOCK_PAUSE = 600.milliseconds
         private const val DEPTH_SELF = "0"
         private const val DEPTH_CHILDREN = "1"
         private const val MAX_LISTING_BYTES = 8L * 1024L * 1024L

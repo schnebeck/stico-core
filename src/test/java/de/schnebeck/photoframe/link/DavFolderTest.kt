@@ -91,6 +91,37 @@ class DavFolderTest {
     }
 
     @Test
+    fun `a file that is locked for a moment is asked for again`() = runTest {
+        answer(423)
+        answer(423)
+        answer(200, "text")
+        assertEquals("text", folder.readText("replies/x.json", 100))
+        answer(423)
+        answer(201)
+        folder.writeText("commands/x.json", "text")
+        val requests = List(5) { server.takeRequest() }
+        assertEquals(listOf("GET", "GET", "GET", "PUT", "PUT"), requests.map { it.method })
+        assertEquals("text", requests.last().body?.utf8())
+    }
+
+    @Test
+    fun `a file that stays locked is an error in the end`() {
+        repeat(6) { answer(423) }
+        val problem = assertThrows(HttpStatusException::class.java) {
+            runTest { folder.readText("replies/x.json", 100) }
+        }
+        assertEquals(423, problem.code)
+        assertEquals(6, server.requestCount)
+    }
+
+    @Test
+    fun `other answers count at once`() {
+        answer(403)
+        assertThrows(HttpStatusException::class.java) { runTest { folder.readText("replies/x.json", 100) } }
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
     fun `only discarded files pass the trash bin`() = runTest {
         answer(204)
         folder.delete("photos/x.jpg")
