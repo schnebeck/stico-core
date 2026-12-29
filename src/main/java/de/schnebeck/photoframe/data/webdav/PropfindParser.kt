@@ -78,6 +78,7 @@ class PropfindParser(private val newParser: () -> XmlPullParser) {
                 parser.isDav("getetag") -> target.davEtag = normalizeEtag(parser.nextText())
                 parser.isOwncloud("etag") -> target.owncloudEtag = normalizeEtag(parser.nextText())
                 parser.isDav("getcontenttype") -> target.contentType = parser.nextText().trim()
+                parser.isDav("getcontentlength") -> target.size = parser.nextText().trim().toLongOrNull()
                 parser.isDav("getlastmodified") -> target.lastModified = parseHttpDate(parser.nextText())
                 parser.isNextcloud("trashbin-original-location") -> target.origin = parser.nextText()
                 parser.isDav("resourcetype") -> parser.forEachChild {
@@ -95,6 +96,7 @@ class PropfindParser(private val newParser: () -> XmlPullParser) {
         var contentType: String? = null
         var lastModified: Instant? = null
         var isCollection = false
+        var size: Long? = null
         var origin: String? = null
 
         fun mergeFrom(other: DavProperties) {
@@ -103,6 +105,7 @@ class PropfindParser(private val newParser: () -> XmlPullParser) {
             contentType = other.contentType ?: contentType
             lastModified = other.lastModified ?: lastModified
             isCollection = other.isCollection || isCollection
+            size = other.size ?: size
             origin = other.origin ?: origin
         }
 
@@ -112,6 +115,7 @@ class PropfindParser(private val newParser: () -> XmlPullParser) {
             contentType = contentType,
             lastModified = lastModified,
             isCollection = isCollection,
+            size = size,
             origin = origin,
         )
     }

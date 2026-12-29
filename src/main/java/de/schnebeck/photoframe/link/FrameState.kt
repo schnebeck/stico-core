@@ -29,6 +29,8 @@ data class FrameState(
     val restsUntil: Long? = null,
     /** Notes of this client that the frame has received, the latest first. */
     val notes: List<NoteState> = emptyList(),
+    /** Whether videos appear in the slideshow. A frame that does not mention it knows only photos. */
+    val showsVideos: Boolean = false,
 )
 
 /** What keeps the app "Client Push" from reporting changes to the frame. */
@@ -109,4 +111,5 @@ data class CatalogPhoto(
     val isFavorite: Boolean = false,
     /** Client that has sent the photo; null for a photo of the account, which the frame only reads. */
     val sender: String? = null,
+    val isVideo: Boolean = false,
 )

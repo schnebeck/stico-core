@@ -14,13 +14,18 @@ data class DavEntry(
     val contentType: String?,
     val lastModified: Instant?,
     val isCollection: Boolean,
+    /** Length of a file in bytes. */
+    val size: Long? = null,
     /** Earlier place of a file in the trash bin of a Nextcloud. */
     val origin: String? = null,
 )
 
-/** An image in a synchronised folder. */
-data class RemoteImage(
+/** A photo or a video in a synchronised folder. */
+data class RemotePicture(
     val path: String,
     val etag: String,
     val lastModified: Instant?,
+    val isVideo: Boolean = false,
+    /** Null if the server does not tell it. */
+    val size: Long? = null,
 )

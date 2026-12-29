@@ -11,6 +11,7 @@ import de.schnebeck.photoframe.data.net.readTextBounded
 import de.schnebeck.photoframe.data.net.requireSuccess
 import de.schnebeck.photoframe.domain.model.FrameCredentials
 import java.io.File
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runInterruptible
 import okhttp3.Credentials
@@ -32,16 +33,18 @@ class WebDavClient(
             ?: throw MalformedResponseException("No etag for the folder")
     }
 
-    /** Images directly inside [folder]. */
-    suspend fun images(credentials: FrameCredentials, folder: String): List<RemoteImage> {
+    /** Photos and videos directly inside [folder]. */
+    suspend fun pictures(credentials: FrameCredentials, folder: String): List<RemotePicture> {
         val locator = DavLocator(credentials)
         return propfind(credentials, locator.urlFor(folder), DEPTH_CHILDREN).mapNotNull { entry ->
             val path = locator.pathOf(entry.href)
             val etag = entry.etag
-            if (entry.isCollection || path == null || etag == null || entry.contentType !in imageTypes) {
+            val isVideo = entry.contentType in videoTypes
+            val isPicture = isVideo || entry.contentType in imageTypes
+            if (entry.isCollection || path == null || etag == null || !isPicture) {
                 null
             } else {
-                RemoteImage(path, etag, entry.lastModified)
+                RemotePicture(path, etag, entry.lastModified, isVideo, entry.size)
             }
         }
     }
@@ -55,11 +58,19 @@ class WebDavClient(
             .map { it.newBuilder().query("export").build().toString() }
     }
 
-    suspend fun download(credentials: FrameCredentials, path: String, target: File) {
+    suspend fun download(
+        credentials: FrameCredentials,
+        path: String,
+        target: File,
+        maxBytes: Long = MAX_IMAGE_BYTES,
+    ) {
         val request = authorized(credentials, DavLocator(credentials).urlFor(path)).get().build()
         runInterruptible(Dispatchers.IO) {
-            http.newCall(request).execute().use { response ->
-                response.requireSuccess().body.copyToBounded(target, MAX_IMAGE_BYTES)
+            val call = http.newCall(request)
+            // A large video may take its time; a server that falls silent is noticed much earlier
+            call.timeout().timeout(DOWNLOAD_MINUTES, TimeUnit.MINUTES)
+            call.execute().use { response ->
+                response.requireSuccess().body.copyToBounded(target, maxBytes)
             }
         }
     }
@@ -87,9 +98,15 @@ class WebDavClient(
         const val DEPTH_SELF = "0"
         const val DEPTH_CHILDREN = "1"
         const val MAX_LISTING_BYTES = 32L * 1024L * 1024L
+        const val DOWNLOAD_MINUTES = 20L
         const val MAX_IMAGE_BYTES = 100L * 1024L * 1024L
         val XML_TYPE = "application/xml; charset=utf-8".toMediaType()
         val imageTypes = setOf("image/jpeg", "image/png", "image/webp")
+
+        /** Kinds of files Android can open; whether it knows the format inside only shows afterwards. */
+        val videoTypes = setOf(
+            "video/mp4", "video/quicktime", "video/webm", "video/x-matroska", "video/3gpp", "video/x-m4v",
+        )
 
         /** Asks for both etag properties; the parser takes the one the server knows. */
         val PROPFIND_BODY = """
@@ -99,6 +116,7 @@ class WebDavClient(
                 <oc:etag/>
                 <d:getetag/>
                 <d:getcontenttype/>
+                <d:getcontentlength/>
                 <d:getlastmodified/>
                 <d:resourcetype/>
               </d:prop>

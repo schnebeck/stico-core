@@ -19,7 +19,7 @@ object JpegXmpWriter {
     private val header = "http://ns.adobe.com/xap/1.0/\u0000".toByteArray(Charsets.US_ASCII)
 
     fun write(source: File, caption: String, target: File) {
-        val content = header + packet(caption).toByteArray(Charsets.UTF_8)
+        val content = header + XmpPacket.of(caption).toByteArray(Charsets.UTF_8)
         if (content.size + LENGTH_BYTES > MAX_SEGMENT_BYTES) {
             throw IOException("The caption is too long")
         }
@@ -57,21 +57,4 @@ object JpegXmpWriter {
         output.writeShort(content.size + LENGTH_BYTES)
         output.write(content)
     }
-
-    private fun packet(caption: String): String = """
-        <x:xmpmeta xmlns:x="adobe:ns:meta/">
-          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-            <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">
-              <dc:description>
-                <rdf:Alt><rdf:li xml:lang="x-default">${escape(caption)}</rdf:li></rdf:Alt>
-              </dc:description>
-            </rdf:Description>
-          </rdf:RDF>
-        </x:xmpmeta>
-    """.trimIndent()
-
-    private fun escape(text: String): String = text
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
 }

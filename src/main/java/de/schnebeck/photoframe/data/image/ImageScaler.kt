@@ -21,6 +21,9 @@ class ImageScaler(private val quality: Int = DEFAULT_QUALITY, private val maxEdg
     /** Returns null if [source] is not an image the device can decode. The caller recycles the result. */
     fun load(source: File, exif: ExifInterface?): Bitmap? = decode(source)?.let { transform(it, exif) }
 
+    /** Brings a [picture] that is decoded already to the size. The caller recycles the result, not the original. */
+    fun fit(picture: Bitmap): Bitmap = transform(picture, null)
+
     /** Decodes with a power-of-two reduction that stays at or above the wanted size. */
     private fun decode(source: File): Bitmap? {
         val options = BitmapFactory.Options()

@@ -14,6 +14,19 @@ enum class TransitionStyle {
     SUBTLE_SLIDE,
 }
 
+/** What becomes of the videos in the folders. They always begin without sound. */
+@Serializable
+enum class VideoMode {
+    /** Videos are neither shown nor kept on the device. */
+    OFF,
+
+    /** The beginning of each video. */
+    BEGINNING,
+
+    /** Each video up to its end. */
+    WHOLE,
+}
+
 /** Division of the display. */
 @Serializable
 enum class FrameLayout {
@@ -57,6 +70,7 @@ data class SlideshowSettings(
     val activeFolder: String? = null,
     /** How often a photo with a heart appears, compared with the others. */
     val favoriteWeight: Int = DEFAULT_FAVORITE_WEIGHT,
+    val videos: VideoMode = VideoMode.BEGINNING,
 ) {
     companion object {
         const val DEFAULT_DISPLAY_SECONDS = 30
@@ -69,6 +83,9 @@ data class SlideshowSettings(
 
         const val DEFAULT_FAVORITE_WEIGHT = 3
         val FAVORITE_WEIGHT_CHOICES = listOf(1, 2, 3, 5, 8)
+
+        /** Length of the beginning in [VideoMode.BEGINNING]. */
+        const val VIDEO_BEGINNING_SECONDS = 15
     }
 }
 

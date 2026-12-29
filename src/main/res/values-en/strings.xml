@@ -27,6 +27,11 @@
     <string name="transition_dip_to_black">Dip to black</string>
     <string name="transition_subtle_slide">Gentle slide</string>
     <string name="slideshow_transition_time">Length of the transition</string>
+    <string name="slideshow_videos">Videos</string>
+    <string name="videos_off">Do not show</string>
+    <string name="videos_beginning">Briefly (%1$d s)</string>
+    <string name="videos_whole">In full</string>
+    <string name="slideshow_videos_hint">Videos always play without sound. To hear one, tap the loudspeaker. After that it is quiet again.</string>
     <string name="slideshow_ken_burns">Slow zoom</string>
     <string name="slideshow_ken_burns_hint">Moves each picture almost imperceptibly (Ken Burns effect).</string>
     <string name="slideshow_pairs">Portraits in pairs</string>

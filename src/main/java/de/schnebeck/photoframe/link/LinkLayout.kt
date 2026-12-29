@@ -40,6 +40,10 @@ object LinkLayout {
     const val MAX_INDEX_BYTES = 16L * 1024L * 1024L
     const val MAX_THUMB_BYTES = 512L * 1024L
     const val MAX_PHOTO_BYTES = 30L * 1024L * 1024L
+    const val MAX_VIDEO_BYTES = 100L * 1024L * 1024L
+
+    /** Ending of a video from a phone; everything else is a photo. */
+    const val VIDEO_SUFFIX = ".mp4"
 
     /** The most photos one command may name, so that its answer does not take too long. */
     const val MAX_PHOTOS_AT_ONCE = 100
@@ -66,6 +70,8 @@ object LinkLayout {
 
     /** Names come from the server; everything else than an id could lead out of the folder. */
     fun isId(name: String): Boolean = id.matches(name)
+
+    fun isVideo(name: String): Boolean = name.endsWith(VIDEO_SUFFIX)
 
     fun isCommandFile(name: String): Boolean = commandFile.matches(name)
 

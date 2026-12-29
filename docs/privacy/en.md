@@ -9,12 +9,12 @@ app for the phone.
 
 ## In short
 
-- Photos, notes and settings are kept in **your own Nextcloud** and on the devices involved, nowhere else.
+- Photos, videos, notes and settings are kept in **your own Nextcloud** and on the devices involved, nowhere else.
 - The developer **receives no data** from you through the apps and runs no server for them.
 - There is no account with the developer, no advertising, no tracking, no analytics or crash reporting and no Google
   services in the apps.
 - For weather, holidays, quotes and news, the frame asks public services. What they learn is listed below. They never
-  receive photos, notes or names from your Nextcloud.
+  receive photos, videos, notes or names from your Nextcloud.
 
 ## Controller
 
@@ -28,15 +28,20 @@ access to it.
 **Access to the Nextcloud.** Address, user name and app password are stored encrypted on the tablet. They are sent only
 to the Nextcloud they belong to.
 
-**What the frame reads there.** It loads the photos from the folders you choose, with their captions and dates, and the
-birthday calendar with names and birthdays from your contacts. If you enter an address for it, it also reads another
-calendar or your own quotes.
+**What the frame reads there.** It loads the photos and videos from the folders you choose, with their captions and
+dates, and the birthday calendar with names and birthdays from your contacts. The tablet keeps reduced copies of the
+photos and unchanged copies of the videos, including a place of recording if the video file holds one. If you enter an
+address for it, it also reads another calendar or your own quotes.
 
 **What it writes there.** Only if you invite participants does the frame create the folder `PhotoFrame` in your
-Nextcloud. It holds the photos that were sent, a list of all photos with small previews, the settings of the frame and,
-for each participant, the name, the role, the latest notes and the time at which they were read.
+Nextcloud. It holds the photos and videos that were sent, a list of everything the frame shows with small previews, the
+settings of the frame and, for each participant, the name, the role, the latest notes and the time at which they were
+read.
 
 **Camera.** It is used only to read a QR code during setup. Pictures of the camera are neither stored nor sent.
+
+**Sound.** The frame plays videos without sound until somebody turns it on at the tablet. It does not use the
+microphone.
 
 **Location.** You normally enter the place for the weather by hand. If you choose "Use the location of the device"
 instead and allow it in Android, the frame asks for the **approximate** location for each new forecast. It requests
@@ -46,15 +51,17 @@ values in the table below.
 ## Stico Frame Control: the app on the phone
 
 - The app talks **only to the Nextcloud of the frame** that has invited you and to no other service.
-- It sees only the photos you choose yourself or share with it. It does not ask for permission to read your gallery.
-- Before sending, it makes a smaller copy that keeps only the **date and the caption**. The place where the photo was
-  taken and details of the camera are not sent.
+- It sees only the photos and videos you choose yourself or share with it. It does not ask for permission to read your
+  gallery.
+- Before sending, it makes a smaller copy that keeps only the **date and the caption**, and the sound of a video. The
+  place of recording and details of the camera are not sent.
 - The camera reads only the QR code of the invitation.
 - The phone stores the invitations (encrypted), small previews and whatever still has to be sent.
 
-**Who sees your photos and notes:** everybody in front of the frame, and whoever runs the Nextcloud. The managers of the
-frame also see your photos on their phones, other participants do not. Your notes reach no other phone. With a note, the
-frame shows the name under which you were invited, and it tells you when the note was read.
+**Who sees your photos, videos and notes:** everybody in front of the frame, and whoever runs the Nextcloud. On their
+phones, the managers of the frame also see your photos and a still picture of your videos, other participants do not.
+Your notes reach no other phone. With a note, the frame shows the name under which you were invited, and it tells you
+when the note was read.
 
 ## Which services the frame asks
 
@@ -85,13 +92,13 @@ that leads only to their own area. If a phone is lost, lock it out on the frame 
 
 ## How long data is kept and how to delete it
 
-- **On the tablet:** *Settings → Nextcloud → Disconnect* deletes the access data and the photos. Uninstalling the app
-  deletes everything.
+- **On the tablet:** *Settings → Nextcloud → Disconnect* deletes the access data, photos and videos. Uninstalling the
+  app deletes everything.
 - **On the phone:** *Remove this frame* deletes everything that belongs to that frame. Uninstalling the app deletes
   everything here as well.
-- **In the Nextcloud:** Photos that were sent stay until their sender or a manager deletes them. After that they may
-  remain in the trash bin of the Nextcloud for a while. If you exclude a participant, their notes disappear, and you
-  decide whether their photos stay. You can delete the folder `PhotoFrame` yourself at any time.
+- **In the Nextcloud:** Photos and videos that were sent stay until their sender or a manager deletes them. After that
+  they may remain in the trash bin of the Nextcloud for a while. If you exclude a participant, their notes disappear,
+  and you decide whether their photos and videos stay. You can delete the folder `PhotoFrame` yourself at any time.
 
 ## Google Play and the closed test
 

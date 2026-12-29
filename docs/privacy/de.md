@@ -9,13 +9,13 @@ Control**, die App für das Handy.
 
 ## Kurz gesagt
 
-- Fotos, Notizen und Einstellungen liegen in **deiner eigenen Nextcloud** und auf den beteiligten Geräten, sonst
+- Fotos, Videos, Notizen und Einstellungen liegen in **deiner eigenen Nextcloud** und auf den beteiligten Geräten, sonst
   nirgends.
 - Der Entwickler **erhält über die Apps keine Daten** von dir und betreibt keinen Server dafür.
 - Es gibt kein Konto beim Entwickler, keine Werbung, kein Tracking, keine Analyse- oder Absturzdienste und keine
   Google-Dienste in den Apps.
 - Für Wetter, Feiertage, Sprüche und Nachrichten fragt der Rahmen öffentliche Dienste. Was sie dabei erfahren, steht
-  weiter unten. Fotos, Notizen und Namen aus deiner Nextcloud bekommen sie nie.
+  weiter unten. Fotos, Videos, Notizen und Namen aus deiner Nextcloud bekommen sie nie.
 
 ## Verantwortlich
 
@@ -29,16 +29,20 @@ Entwickler hat keinen Zugriff darauf.
 **Zugang zur Nextcloud.** Adresse, Benutzername und App-Passwort liegen verschlüsselt auf dem Tablet. Sie gehen nur an
 die Nextcloud, für die sie gelten.
 
-**Was der Rahmen dort liest.** Er lädt die Fotos aus den Ordnern, die du auswählst, mit Bildtext und Aufnahmedatum, und
-den Geburtstagskalender mit Namen und Geburtstagen aus deinen Kontakten. Auf Wunsch liest er auch einen anderen
-Kalender oder eigene Sprüche von einer Adresse, die du einträgst.
+**Was der Rahmen dort liest.** Er lädt die Fotos und Videos aus den Ordnern, die du auswählst, mit Bildtext und
+Aufnahmedatum, und den Geburtstagskalender mit Namen und Geburtstagen aus deinen Kontakten. Auf dem Tablet liegen
+verkleinerte Kopien der Fotos und unveränderte Kopien der Videos, auch mit einem darin gespeicherten Aufnahmeort. Auf
+Wunsch liest er auch einen anderen Kalender oder eigene Sprüche von einer Adresse, die du einträgst.
 
 **Was er dort schreibt.** Nur wenn du Teilnehmer einlädst, legt der Rahmen in deiner Nextcloud den Ordner `PhotoFrame`
-an. Darin liegen die geschickten Fotos, eine Liste aller Fotos mit kleinen Vorschaubildern, die Einstellungen des
-Rahmens und für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit, zu der sie gelesen wurden.
+an. Darin liegen die geschickten Fotos und Videos, eine Liste aller Aufnahmen mit kleinen Vorschaubildern, die
+Einstellungen des Rahmens und für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit, zu der sie gelesen
+wurden.
 
 **Kamera.** Sie dient nur dazu, beim Einrichten einen QR-Code zu lesen. Bilder der Kamera werden weder gespeichert noch
 verschickt.
+
+**Ton.** Der Rahmen spielt Videos stumm, bis jemand am Tablet den Ton einschaltet. Das Mikrofon benutzt er nicht.
 
 **Standort.** Den Ort für das Wetter trägst du normalerweise von Hand ein. Wählst du stattdessen „Standort des Geräts
 verwenden“ und erlaubst es in Android, fragt der Rahmen für jede neue Vorhersage den **ungefähren** Standort ab. Den
@@ -48,15 +52,16 @@ die gerundeten Werte in der Tabelle unten.
 ## Stico Frame Control: die App auf dem Handy
 
 - Die App spricht **nur mit der Nextcloud des Rahmens**, der dich eingeladen hat, und mit keinem anderen Dienst.
-- Sie sieht nur die Fotos, die du selbst auswählst oder mit ihr teilst. Eine Erlaubnis für deine Galerie verlangt sie
-  nicht.
-- Vor dem Senden macht sie eine verkleinerte Kopie. Darin bleiben nur **Aufnahmedatum und Bildtext**. Aufnahmeort und
-  Angaben zur Kamera werden nicht mitgeschickt.
+- Sie sieht nur die Fotos und Videos, die du selbst auswählst oder mit ihr teilst. Eine Erlaubnis für deine Galerie
+  verlangt sie nicht.
+- Vor dem Senden macht sie eine verkleinerte Kopie. Darin bleiben nur **Aufnahmedatum und Bildtext**, bei Videos auch
+  der Ton. Aufnahmeort und Angaben zur Kamera werden nicht mitgeschickt.
 - Die Kamera liest nur den QR-Code der Einladung.
 - Auf dem Handy liegen die Einladungen (verschlüsselt), kleine Vorschaubilder und das, was noch gesendet werden muss.
 
-**Wer deine Fotos und Notizen sieht:** alle, die vor dem Rahmen stehen, und wer die Nextcloud betreibt. Deine Fotos
-sehen auf ihrem Handy außerdem die Verwalter des Rahmens, andere Teilnehmer nicht. Deine Notizen bekommt kein anderes
+**Wer deine Fotos, Videos und Notizen sieht:** alle, die vor dem Rahmen stehen, und wer die Nextcloud betreibt. Die
+Verwalter des Rahmens sehen auf ihrem Handy außerdem deine Fotos und von deinen Videos ein Standbild, andere Teilnehmer
+nicht. Deine Notizen bekommt kein anderes
 Handy. Der Rahmen zeigt zu einer Notiz den Namen an, unter dem du eingeladen wurdest, und meldet dir, wann sie gelesen
 wurde.
 
@@ -90,13 +95,13 @@ sperrst du es am Rahmen unter *Einstellungen → Teilnehmer*.
 
 ## Wie lange etwas bleibt und wie du es löschst
 
-- **Auf dem Tablet:** *Einstellungen → Nextcloud → Verbindung trennen* löscht Zugangsdaten und Fotos. Wer die App
-  deinstalliert, löscht alles.
+- **Auf dem Tablet:** *Einstellungen → Nextcloud → Verbindung trennen* löscht Zugangsdaten, Fotos und Videos. Wer
+  die App deinstalliert, löscht alles.
 - **Auf dem Handy:** *Diesen Rahmen entfernen* löscht alles, was zu diesem Rahmen gehört. Auch hier löscht das
   Deinstallieren alles.
-- **In der Nextcloud:** Geschickte Fotos bleiben, bis der Absender oder ein Verwalter sie löscht. Danach können sie noch
-  im Papierkorb der Nextcloud liegen. Schließt du einen Teilnehmer aus, verschwinden seine Notizen, und du entscheidest,
-  ob seine Fotos bleiben. Den Ordner `PhotoFrame` kannst du jederzeit selbst löschen.
+- **In der Nextcloud:** Geschickte Fotos und Videos bleiben, bis der Absender oder ein Verwalter sie löscht. Danach
+  können sie noch im Papierkorb der Nextcloud liegen. Schließt du einen Teilnehmer aus, verschwinden seine Notizen, und
+  du entscheidest, ob seine Fotos und Videos bleiben. Den Ordner `PhotoFrame` kannst du jederzeit selbst löschen.
 
 ## Google Play und der geschlossene Test
 

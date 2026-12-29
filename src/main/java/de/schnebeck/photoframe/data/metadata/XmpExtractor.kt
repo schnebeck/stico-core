@@ -11,7 +11,7 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 
-/** Finds the XMP packet of an image without decoding the image. */
+/** Finds the XMP packet of an image or a video without decoding it. */
 object XmpExtractor {
     private const val MAX_PACKET_BYTES = 1024 * 1024
     private const val SIGNATURE_BYTES = 12
@@ -36,6 +36,7 @@ object XmpExtractor {
                 signature.copyOf(pngSignature.size).contentEquals(pngSignature) ->
                     PngXmpReader.read(input, pngSignature.size, MAX_PACKET_BYTES)
                 WebpXmpReader.matches(signature) -> WebpXmpReader.read(input, MAX_PACKET_BYTES)
+                Mp4Xmp.matches(signature) -> Mp4Xmp.read(input, MAX_PACKET_BYTES)
                 else -> null
             }
         } catch (_: EOFException) {

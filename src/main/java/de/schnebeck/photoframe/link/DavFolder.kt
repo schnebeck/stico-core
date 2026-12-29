@@ -15,7 +15,10 @@ import de.schnebeck.photoframe.data.webdav.PropfindParser
 import java.io.File
 import java.net.HttpURLConnection
 import java.time.Instant
+import java.util.concurrent.TimeUnit
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runInterruptible
@@ -76,11 +79,12 @@ class DavFolder(
         call(request(path).get()) { it.requireSuccess().body.readTextBounded(maxBytes) }
 
     suspend fun download(path: String, target: File, maxBytes: Long) =
-        call(request(path).get()) { it.requireSuccess().body.copyToBounded(target, maxBytes) }
+        call(request(path).get(), FILE_PATIENCE) { it.requireSuccess().body.copyToBounded(target, maxBytes) }
 
     suspend fun writeText(path: String, text: String) = write(path, text.toRequestBody(JSON_TYPE))
 
-    suspend fun upload(path: String, file: File, type: String) = write(path, file.asRequestBody(type.toMediaType()))
+    suspend fun upload(path: String, file: File, type: String) =
+        write(path, file.asRequestBody(type.toMediaType()), FILE_PATIENCE)
 
     /** A folder that already exists is fine. */
     suspend fun createFolder(path: String) =
@@ -99,8 +103,8 @@ class DavFolder(
     suspend fun move(from: String, to: String) =
         call(request(from).header("Destination", urlFor(to).toString()).method("MOVE", null)) { it.requireSuccessOr() }
 
-    private suspend fun write(path: String, body: RequestBody) =
-        call(request(path).put(body)) { it.requireSuccessOr() }
+    private suspend fun write(path: String, body: RequestBody, patience: Duration? = null) =
+        call(request(path).put(body), patience) { it.requireSuccessOr() }
 
     private suspend fun <T> propfind(
         path: String,
@@ -116,12 +120,13 @@ class DavFolder(
 
     /**
      * The cloud locks a file while somebody reads or writes it. As soon as a file appears, the other
-     * device may ask for it, so a lock is not a refusal: it is gone after a moment.
+     * device may ask for it, so a lock is not a refusal: it is gone after a moment. The whole call may
+     * last as long as the client allows, or [patience].
      */
-    private suspend fun <T> call(request: Request.Builder, read: (Response) -> T): T {
+    private suspend fun <T> call(request: Request.Builder, patience: Duration? = null, read: (Response) -> T): T {
         repeat(LOCK_PATIENCE) {
             try {
-                return callOnce(request, read)
+                return callOnce(request, patience, read)
             } catch (e: HttpStatusException) {
                 if (e.code != HTTP_LOCKED) {
                     throw e
@@ -129,11 +134,15 @@ class DavFolder(
             }
             delay(LOCK_PAUSE)
         }
-        return callOnce(request, read)
+        return callOnce(request, patience, read)
     }
 
-    private suspend fun <T> callOnce(request: Request.Builder, read: (Response) -> T): T =
-        runInterruptible(Dispatchers.IO) { http.newCall(request.build()).execute().use(read) }
+    private suspend fun <T> callOnce(request: Request.Builder, patience: Duration?, read: (Response) -> T): T =
+        runInterruptible(Dispatchers.IO) {
+            val call = http.newCall(request.build())
+            patience?.let { call.timeout().timeout(it.inWholeSeconds, TimeUnit.SECONDS) }
+            call.execute().use(read)
+        }
 
     private fun request(path: String): Request.Builder = Request.Builder()
         .url(urlFor(path))
@@ -168,6 +177,9 @@ class DavFolder(
         /** Attempts before the last one, whose answer counts whatever it is. */
         private const val LOCK_PATIENCE = 5
         private val LOCK_PAUSE = 600.milliseconds
+
+        /** A video over a slow line. A line that is silent is given up much earlier. */
+        private val FILE_PATIENCE = 20.minutes
         private const val DEPTH_SELF = "0"
         private const val DEPTH_CHILDREN = "1"
         private const val MAX_LISTING_BYTES = 8L * 1024L * 1024L

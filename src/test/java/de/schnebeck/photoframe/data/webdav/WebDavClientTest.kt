@@ -59,17 +59,21 @@ class WebDavClientTest {
     }
 
     @Test
-    fun `lists only supported images`() = runBlocking {
+    fun `lists photos and videos`() = runBlocking {
         enqueue(
             response("A", "", "<d:resourcetype><d:collection/></d:resourcetype>") +
                 response("A/1%2B1.jpg", "image/jpeg") +
                 response("A/2.png", "image/png") +
                 response("A/3.webp", "image/webp") +
                 response("A/4.gif", "image/gif") +
+                response("A/5.mov", "video/quicktime", "<d:getcontentlength>5000000000</d:getcontentlength>") +
+                response("A/6.avi", "video/x-msvideo") +
                 response("A/quotes.txt", "text/plain"),
         )
-        val images = client.images(credentials, "/A")
-        assertEquals(listOf("/A/1+1.jpg", "/A/2.png", "/A/3.webp"), images.map { it.path })
+        val pictures = client.pictures(credentials, "/A")
+        assertEquals(listOf("/A/1+1.jpg", "/A/2.png", "/A/3.webp", "/A/5.mov"), pictures.map { it.path })
+        val video = pictures.single { it.isVideo }
+        assertEquals("/A/5.mov" to 5_000_000_000, video.path to video.size)
         assertEquals("1", server.takeRequest().headers["Depth"])
     }
 

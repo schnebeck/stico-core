@@ -17,6 +17,7 @@ import de.schnebeck.photoframe.domain.model.OverlaySettings
 import de.schnebeck.photoframe.domain.model.PhotoDateMode
 import de.schnebeck.photoframe.domain.model.SlideshowSettings
 import de.schnebeck.photoframe.domain.model.TransitionStyle
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.ui.settings.rows.ChoiceRow
 import de.schnebeck.photoframe.ui.settings.rows.ColorRow
 import de.schnebeck.photoframe.ui.settings.rows.OverlayRow
@@ -34,11 +35,16 @@ private val transitionChoices =
 typealias SettingsUpdate = ((FrameSettings) -> FrameSettings) -> Unit
 
 /**
- * Timing, transitions and order of the slideshow, and the pages between the photos. These have an
- * update of their own, because the frame has to load what they show.
+ * Timing, transitions and order of the slideshow, the videos, and the pages between the photos. Videos and
+ * pages have updates of their own, because the frame has to load what they show.
  */
 @Composable
-fun SlideshowPage(settings: FrameSettings, update: SettingsUpdate, updateInterludes: SettingsUpdate = update) {
+fun SlideshowPage(
+    settings: FrameSettings,
+    update: SettingsUpdate,
+    updateInterludes: SettingsUpdate = update,
+    updateVideos: SettingsUpdate = update,
+) {
     val slideshow = settings.slideshow
     fun change(block: (SlideshowSettings) -> SlideshowSettings) =
         update { it.copy(slideshow = block(it.slideshow)) }
@@ -64,6 +70,7 @@ fun SlideshowPage(settings: FrameSettings, update: SettingsUpdate, updateInterlu
         selected = slideshow.transitionMillis,
         label = { stringResource(R.string.duration_seconds_decimal, it / MILLIS_PER_SECOND) },
     ) { millis -> change { it.copy(transitionMillis = millis) } }
+    VideoRow(slideshow.videos) { mode -> updateVideos { it.copy(slideshow = it.slideshow.copy(videos = mode)) } }
     SwitchRow(
         title = stringResource(R.string.slideshow_ken_burns),
         hint = stringResource(R.string.slideshow_ken_burns_hint),
@@ -81,6 +88,19 @@ fun SlideshowPage(settings: FrameSettings, update: SettingsUpdate, updateInterlu
     ) { isOn -> change { it.copy(shuffle = isOn) } }
     InterludeSection(settings.interludes) { changed -> updateInterludes { it.copy(interludes = changed) } }
 }
+
+@Composable
+private fun VideoRow(selected: VideoMode, onChange: (VideoMode) -> Unit) = ChoiceRow(
+    title = stringResource(R.string.slideshow_videos),
+    options = listOf(
+        VideoMode.OFF to stringResource(R.string.videos_off),
+        VideoMode.BEGINNING to stringResource(R.string.videos_beginning, SlideshowSettings.VIDEO_BEGINNING_SECONDS),
+        VideoMode.WHOLE to stringResource(R.string.videos_whole),
+    ),
+    selected = selected,
+    hint = stringResource(R.string.slideshow_videos_hint),
+    onChange = onChange,
+)
 
 /** Division of the display, ground behind the photos and colour correction. */
 @Composable

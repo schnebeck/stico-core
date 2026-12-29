@@ -27,6 +27,11 @@
     <string name="transition_dip_to_black">Über Schwarz</string>
     <string name="transition_subtle_slide">Sanft schieben</string>
     <string name="slideshow_transition_time">Dauer des Übergangs</string>
+    <string name="slideshow_videos">Videos</string>
+    <string name="videos_off">Nicht zeigen</string>
+    <string name="videos_beginning">Kurz (%1$d s)</string>
+    <string name="videos_whole">Ganz</string>
+    <string name="slideshow_videos_hint">Videos laufen immer ohne Ton. Wer sie hören will, tippt auf den Lautsprecher. Danach ist es wieder still.</string>
     <string name="slideshow_ken_burns">Langsamer Zoom</string>
     <string name="slideshow_ken_burns_hint">Bewegt jedes Bild kaum merklich (Ken-Burns-Effekt).</string>
     <string name="slideshow_pairs">Hochkantbilder paarweise</string>
