@@ -34,10 +34,11 @@ Aufnahmedatum, und den Geburtstagskalender mit Namen und Geburtstagen aus deinen
 verkleinerte Kopien der Fotos und unveränderte Kopien der Videos, auch mit einem darin gespeicherten Aufnahmeort. Auf
 Wunsch liest er auch einen anderen Kalender oder eigene Sprüche von einer Adresse, die du einträgst.
 
-**Was er dort schreibt.** Nur wenn du Teilnehmer einlädst, legt der Rahmen in deiner Nextcloud den Ordner `PhotoFrame`
-an. Darin liegen die geschickten Fotos und Videos, eine Liste aller Aufnahmen mit kleinen Vorschaubildern, die
-Einstellungen des Rahmens und für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit, zu der sie gelesen
-wurden. Dazu kommt, ob der Bildschirm des Rahmens gerade an, dunkel oder aus ist. Das zeigt die App auf dem Handy an.
+**Was er dort schreibt.** Nur wenn du Teilnehmer einlädst, legt der Rahmen in deiner Nextcloud den Ordner
+`Stico-Photoframe` an. Darin liegen die geschickten Fotos und Videos, eine Liste aller Aufnahmen mit kleinen
+Vorschaubildern, die Einstellungen des Rahmens und für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit,
+zu der sie gelesen wurden. Dazu kommt, ob der Bildschirm des Rahmens gerade an, dunkel oder aus ist. Das zeigt die App
+auf dem Handy an.
 
 **Kamera.** Sie dient nur dazu, beim Einrichten einen QR-Code zu lesen. Bilder der Kamera werden weder gespeichert noch
 verschickt.
@@ -101,7 +102,8 @@ sperrst du es am Rahmen unter *Einstellungen → Teilnehmer*.
   Deinstallieren alles.
 - **In der Nextcloud:** Geschickte Fotos und Videos bleiben, bis der Absender oder ein Verwalter sie löscht. Danach
   können sie noch im Papierkorb der Nextcloud liegen. Schließt du einen Teilnehmer aus, verschwinden seine Notizen, und
-  du entscheidest, ob seine Fotos und Videos bleiben. Den Ordner `PhotoFrame` kannst du jederzeit selbst löschen.
+  du entscheidest, ob seine Fotos und Videos bleiben. Den Ordner `Stico-Photoframe` kannst du jederzeit selbst
+  löschen.
 
 ## Google Play und der geschlossene Test
 

@@ -33,10 +33,10 @@ dates, and the birthday calendar with names and birthdays from your contacts. Th
 photos and unchanged copies of the videos, including a place of recording if the video file holds one. If you enter an
 address for it, it also reads another calendar or your own quotes.
 
-**What it writes there.** Only if you invite participants does the frame create the folder `PhotoFrame` in your
-Nextcloud. It holds the photos and videos that were sent, a list of everything the frame shows with small previews, the
-settings of the frame and, for each participant, the name, the role, the latest notes and the time at which they were
-read. It also says whether the display of the frame is on, dark or off, which the app on the phone shows.
+**What it writes there.** Only if you invite participants does the frame create the folder `Stico-Photoframe` in
+your Nextcloud. It holds the photos and videos that were sent, a list of everything the frame shows with small previews,
+the settings of the frame and, for each participant, the name, the role, the latest notes and the time at which they
+were read. It also says whether the display of the frame is on, dark or off, which the app on the phone shows.
 
 **Camera.** It is used only to read a QR code during setup. Pictures of the camera are neither stored nor sent.
 
@@ -98,7 +98,8 @@ that leads only to their own area. If a phone is lost, lock it out on the frame 
   everything here as well.
 - **In the Nextcloud:** Photos and videos that were sent stay until their sender or a manager deletes them. After that
   they may remain in the trash bin of the Nextcloud for a while. If you exclude a participant, their notes disappear,
-  and you decide whether their photos and videos stay. You can delete the folder `PhotoFrame` yourself at any time.
+  and you decide whether their photos and videos stay. You can delete the folder `Stico-Photoframe` yourself at any
+  time.
 
 ## Google Play and the closed test
 

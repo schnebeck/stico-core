@@ -11,20 +11,20 @@ import java.util.Locale
 /**
  * Folders and files through which the frame and its clients talk to each other:
  *
- *     PhotoFrame/<frame>/clients/<client>/state.json      written by the frame
- *                                        /catalog.json    access to the catalogue, only for managers
- *                                        /photos/         written by the client
- *                                        /commands/       written by the client, emptied by the frame
- *                                        /replies/        written by the frame, emptied by the client
- *                       /catalog/index.json               all photos of the frame, the hidden and deleted ones too
- *                               /thumbs/                  a small picture of each photo
- *                       /probe.json                       written and removed by the frame to hear the report
+ *     Stico-Photoframe/<frame>/clients/<client>/state.json      written by the frame
+ *                                              /catalog.json    access to the catalogue, only for managers
+ *                                              /photos/         written by the client
+ *                                              /commands/       written by the client, emptied by the frame
+ *                                              /replies/        written by the frame, emptied by the client
+ *                             /catalog/index.json               all photos of the frame, also the hidden and deleted
+ *                                     /thumbs/                  a small picture of each photo
+ *                             /probe.json                       written and removed by the frame to hear the report
  *
  * The link of a client leads to the folder of this client and nowhere else. A manager has a second
  * link that can only read the catalogue.
  */
 object LinkLayout {
-    const val ROOT = "PhotoFrame"
+    const val ROOT = "Stico-Photoframe"
     const val CLIENTS = "clients"
     const val PHOTOS = "photos"
     const val COMMANDS = "commands"
