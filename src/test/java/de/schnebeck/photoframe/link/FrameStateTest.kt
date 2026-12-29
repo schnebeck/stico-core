@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.link
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -30,5 +31,16 @@ class FrameStateTest {
         assertEquals(state, read(""))
         assertEquals(state, read(""","reportGap":"a reason of a later version""""))
         assertEquals(state, read(""","somethingUnknown":{"a":1}"""))
+        assertEquals(state, read(""","display":"a mode of a later version""""))
+        assertEquals(state.copy(display = DisplayMode.DARK), read(""","display":"dark""""))
+    }
+
+    @Test
+    fun `an unknown command is recognised as such`() {
+        val serializer = FrameCommand.serializer()
+        assertEquals(FrameCommand.Greet, LinkJson.decode(serializer, """{"type":"greet"}"""))
+        assertEquals("""{"type":"greet"}""", LinkJson.encode(serializer, FrameCommand.Greet))
+        // The frame answers this with a failure, which is still a sign of life
+        assertNull(LinkJson.decode(serializer, """{"type":"a command of a later version"}"""))
     }
 }

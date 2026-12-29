@@ -37,7 +37,7 @@ Wunsch liest er auch einen anderen Kalender oder eigene Sprüche von einer Adres
 **Was er dort schreibt.** Nur wenn du Teilnehmer einlädst, legt der Rahmen in deiner Nextcloud den Ordner `PhotoFrame`
 an. Darin liegen die geschickten Fotos und Videos, eine Liste aller Aufnahmen mit kleinen Vorschaubildern, die
 Einstellungen des Rahmens und für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit, zu der sie gelesen
-wurden.
+wurden. Dazu kommt, ob der Bildschirm des Rahmens gerade an, dunkel oder aus ist. Das zeigt die App auf dem Handy an.
 
 **Kamera.** Sie dient nur dazu, beim Einrichten einen QR-Code zu lesen. Bilder der Kamera werden weder gespeichert noch
 verschickt.

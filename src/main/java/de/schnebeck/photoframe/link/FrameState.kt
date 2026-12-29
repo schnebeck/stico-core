@@ -31,7 +31,24 @@ data class FrameState(
     val notes: List<NoteState> = emptyList(),
     /** Whether videos appear in the slideshow. A frame that does not mention it knows only photos. */
     val showsVideos: Boolean = false,
+    /** Null if the frame does not tell. A frame without power or network cannot correct its last word. */
+    val display: DisplayMode? = null,
 )
+
+/** What somebody in front of the frame sees. */
+@Serializable
+enum class DisplayMode {
+    @SerialName("on")
+    ON,
+
+    /** Black because of the schedule or the light in the room; the frame still follows its clients. */
+    @SerialName("dark")
+    DARK,
+
+    /** The display is off, or something else covers the frame. */
+    @SerialName("off")
+    OFF,
+}
 
 /** What keeps the app "Client Push" from reporting changes to the frame. */
 @Serializable

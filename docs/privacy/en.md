@@ -36,7 +36,7 @@ address for it, it also reads another calendar or your own quotes.
 **What it writes there.** Only if you invite participants does the frame create the folder `PhotoFrame` in your
 Nextcloud. It holds the photos and videos that were sent, a list of everything the frame shows with small previews, the
 settings of the frame and, for each participant, the name, the role, the latest notes and the time at which they were
-read.
+read. It also says whether the display of the frame is on, dark or off, which the app on the phone shows.
 
 **Camera.** It is used only to read a QR code during setup. Pictures of the camera are neither stored nor sent.
 

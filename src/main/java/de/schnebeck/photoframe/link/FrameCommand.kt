@@ -28,6 +28,16 @@ sealed interface FrameCommand {
     val validity: Duration?
         get() = null
 
+    /** Only asks for an answer, which proves that the frame is running and has a network. */
+    @Serializable
+    @SerialName("greet")
+    data object Greet : FrameCommand {
+        override val needsManager: Boolean
+            get() = false
+        override val validity: Duration
+            get() = WAITING_TIME
+    }
+
     /** Shows a photo that the client has sent itself, by the name of its file. */
     @Serializable
     @SerialName("show-own-photo")
