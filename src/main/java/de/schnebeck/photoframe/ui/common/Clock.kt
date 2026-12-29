@@ -12,7 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import de.schnebeck.photoframe.core.R
@@ -46,7 +45,7 @@ fun rememberCurrentMinute(): LocalDateTime {
 
 private fun currentMinute(): LocalDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES)
 
-/** Date and time patterns in the order the language of the device uses. */
+/** Date and time patterns in the order [locale] uses. */
 class ClockFormats(private val locale: Locale, val is24Hour: Boolean) {
     val time: DateTimeFormatter = formatter(locale, if (is24Hour) "Hm" else "hm")
     val day: DateTimeFormatter = formatter(locale, "EEEdMMM")
@@ -76,7 +75,7 @@ fun columnName(day: DayOfWeek, locale: Locale): String = shortName(day, locale).
 @Composable
 fun rememberClockFormats(): ClockFormats {
     val context = LocalContext.current
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = rememberTextLocale()
     return remember(locale) { ClockFormats(locale, DateFormat.is24HourFormat(context)) }
 }
 
