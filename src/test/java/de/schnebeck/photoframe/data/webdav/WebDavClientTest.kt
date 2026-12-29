@@ -78,6 +78,38 @@ class WebDavClientTest {
     }
 
     @Test
+    fun `searches a folder and everything below it`() = runBlocking {
+        enqueue(
+            response("A/2024/1.jpg", "image/jpeg") +
+                response("A/.trash/2.jpg", "image/jpeg") +
+                response("A/2024/3.gif", "image/gif") +
+                response("A/4.mp4", "video/mp4"),
+        )
+        val pictures = client.picturesBelow(credentials, "/A & B", limit = 700) { "/." !in it }
+        assertEquals(listOf("/A/2024/1.jpg", "/A/4.mp4"), pictures.map { it.path })
+        val request = server.takeRequest()
+        assertEquals("SEARCH", request.method)
+        assertEquals("/cloud/remote.php/dav/", request.url.encodedPath)
+        val body = request.body!!.utf8()
+        assertTrue("<d:href>/files/frame/A &amp; B</d:href>" in body)
+        assertTrue("<d:nresults>500</d:nresults><s:firstresult>0</s:firstresult>" in body)
+    }
+
+    @Test
+    fun `a search goes on page by page until it has enough`() = runBlocking {
+        fun page(number: Int) = List(WebDavClient.SEARCH_PAGE) { response("$number-$it.jpg", "image/jpeg") }
+        repeat(3) { enqueue(page(it).joinToString("")) }
+        val pictures = client.picturesBelow(credentials, "/", limit = 700)
+        assertEquals(700, pictures.size)
+        assertEquals("/1-199.jpg", pictures.last().path)
+        assertEquals(2, server.requestCount)
+        server.takeRequest()
+        val body = server.takeRequest().body!!.utf8()
+        assertTrue("<s:firstresult>500</s:firstresult>" in body)
+        assertTrue("<d:href>/files/frame</d:href>" in body)
+    }
+
+    @Test
     fun `lists the folders at the top of the account`() = runBlocking {
         val folder = "<d:resourcetype><d:collection/></d:resourcetype>"
         enqueue(

@@ -45,17 +45,44 @@ class WebDavClient(
     /** Photos and videos directly inside [folder]. */
     suspend fun pictures(credentials: FrameCredentials, folder: String): List<RemotePicture> {
         val locator = DavLocator(credentials)
-        return propfind(credentials, locator.urlFor(folder), DEPTH_CHILDREN).mapNotNull { entry ->
-            val path = locator.pathOf(entry.href)
-            val etag = entry.etag
-            val isVideo = entry.contentType in videoTypes
-            val isPicture = isVideo || entry.contentType in imageTypes
-            if (entry.isCollection || path == null || etag == null || !isPicture) {
-                null
-            } else {
-                RemotePicture(path, etag, entry.lastModified, isVideo, entry.size)
+        return propfind(credentials, locator.urlFor(folder), DEPTH_CHILDREN).mapNotNull { it.toPicture(locator) }
+    }
+
+    /**
+     * Photos and videos inside [folder] and all its subfolders, the latest ones first, as far as [isWanted]
+     * accepts their paths. The search of the server answers in pages; it ends with [limit] files.
+     */
+    suspend fun picturesBelow(
+        credentials: FrameCredentials,
+        folder: String,
+        limit: Int,
+        isWanted: (String) -> Boolean = { true },
+    ): List<RemotePicture> {
+        val locator = DavLocator(credentials)
+        val found = LinkedHashMap<String, RemotePicture>()
+        for (page in 0 until MAX_SEARCH_PAGES) {
+            val body = SearchRequest.pictures(credentials.user, folder, page * SEARCH_PAGE, SEARCH_PAGE)
+            val entries = request(credentials, locator.searchHome, "SEARCH", body)
+            entries.mapNotNull { it.toPicture(locator) }
+                .filter { isWanted(it.path) }
+                .forEach { found[it.path] = it }
+            if (entries.size < SEARCH_PAGE || found.size >= limit) {
+                break
             }
         }
+        return found.values.take(limit)
+    }
+
+    /** Null for everything that is neither a photo nor a video. */
+    private fun DavEntry.toPicture(locator: DavLocator): RemotePicture? {
+        val path = locator.pathOf(href)
+        val version = etag
+        val isVideo = contentType in videoTypes
+        val isPicture = isVideo || contentType in imageTypes
+        if (isCollection || path == null || version == null || !isPicture) {
+            return null
+        }
+        return RemotePicture(path, version, lastModified, isVideo, size)
     }
 
     /** Export addresses of the birthday calendars in the account, including shared ones. */
@@ -84,10 +111,20 @@ class WebDavClient(
         }
     }
 
-    private suspend fun propfind(credentials: FrameCredentials, url: HttpUrl, depth: String): List<DavEntry> {
+    private suspend fun propfind(credentials: FrameCredentials, url: HttpUrl, depth: String): List<DavEntry> =
+        request(credentials, url, "PROPFIND", PROPFIND_BODY, depth)
+
+    /** Sends an XML document that is answered with a list of files. */
+    private suspend fun request(
+        credentials: FrameCredentials,
+        url: HttpUrl,
+        method: String,
+        body: String,
+        depth: String? = null,
+    ): List<DavEntry> {
         val request = authorized(credentials, url)
-            .header("Depth", depth)
-            .method("PROPFIND", PROPFIND_BODY.toRequestBody(XML_TYPE))
+            .apply { depth?.let { header("Depth", it) } }
+            .method(method, body.toRequestBody(XML_TYPE))
             .build()
         return runInterruptible(Dispatchers.IO) {
             http.newCall(request).execute().use { response ->
@@ -101,24 +138,27 @@ class WebDavClient(
         return Request.Builder().url(url).header("Authorization", login)
     }
 
-    private companion object {
+    companion object {
+        const val SEARCH_PAGE = 500
+        private const val MAX_SEARCH_PAGES = 100
+
         /** A calendar shared by another account has the name of its owner behind this one. */
-        const val BIRTHDAY_CALENDAR = "contact_birthdays"
-        const val DEPTH_SELF = "0"
-        const val DEPTH_CHILDREN = "1"
-        const val MAX_LISTING_BYTES = 32L * 1024L * 1024L
-        const val DOWNLOAD_MINUTES = 20L
-        const val MAX_IMAGE_BYTES = 100L * 1024L * 1024L
-        val XML_TYPE = "application/xml; charset=utf-8".toMediaType()
-        val imageTypes = setOf("image/jpeg", "image/png", "image/webp")
+        private const val BIRTHDAY_CALENDAR = "contact_birthdays"
+        private const val DEPTH_SELF = "0"
+        private const val DEPTH_CHILDREN = "1"
+        private const val MAX_LISTING_BYTES = 32L * 1024L * 1024L
+        private const val DOWNLOAD_MINUTES = 20L
+        private const val MAX_IMAGE_BYTES = 100L * 1024L * 1024L
+        private val XML_TYPE = "application/xml; charset=utf-8".toMediaType()
+        private val imageTypes = setOf("image/jpeg", "image/png", "image/webp")
 
         /** Kinds of files Android can open; whether it knows the format inside only shows afterwards. */
-        val videoTypes = setOf(
+        private val videoTypes = setOf(
             "video/mp4", "video/quicktime", "video/webm", "video/x-matroska", "video/3gpp", "video/x-m4v",
         )
 
         /** Asks for both etag properties; the parser takes the one the server knows. */
-        val PROPFIND_BODY = """
+        private val PROPFIND_BODY = """
             <?xml version="1.0" encoding="UTF-8"?>
             <d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">
               <d:prop>

@@ -39,12 +39,22 @@ data class WeatherPlace(
 @Serializable
 data class FrameSources(
     val folders: List<String> = emptyList(),
+    /** Those of the [folders] whose subfolders belong to the slideshow, too. */
+    val deepFolders: Set<String> = emptySet(),
     val weatherPlace: WeatherPlace? = null,
     /** Calendar to read instead of the birthday calendar of the account. */
     val birthdayIcsUrl: String? = null,
     /** Path inside the Nextcloud or an https URL of a text; null stands for the quote service. */
     val quotesSource: String? = null,
-)
+) {
+    /** Another choice of folders; those that stay keep their subfolders. */
+    fun choosing(folders: List<String>): FrameSources =
+        copy(folders = folders, deepFolders = deepFolders.intersect(folders.toSet()))
+
+    /** Takes the subfolders of a chosen [folder] in or leaves them out. */
+    fun reaching(folder: String, isDeep: Boolean): FrameSources =
+        copy(deepFolders = if (isDeep && folder in folders) deepFolders + folder else deepFolders - folder)
+}
 
 data class FrameConfig(
     val credentials: FrameCredentials,

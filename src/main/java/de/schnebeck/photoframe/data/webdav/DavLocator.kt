@@ -17,6 +17,9 @@ class DavLocator(credentials: FrameCredentials) {
         .addPathSegment(credentials.user)
         .build()
 
+    /** Address that answers a search. */
+    val searchHome: HttpUrl = server.newBuilder().addPathSegments(SEARCH_ENDPOINT).build()
+
     /** Folder with all calendars of the account. */
     val calendarHome: HttpUrl = server.newBuilder()
         .addPathSegments(CALENDARS_ENDPOINT)
@@ -43,6 +46,7 @@ class DavLocator(credentials: FrameCredentials) {
     }
 
     private companion object {
+        const val SEARCH_ENDPOINT = "remote.php/dav/"
         const val FILES_ENDPOINT = "remote.php/dav/files"
         const val CALENDARS_ENDPOINT = "remote.php/dav/calendars"
     }

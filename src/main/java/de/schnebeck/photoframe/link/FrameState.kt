@@ -95,6 +95,8 @@ data class FrameFolder(
     val photoCount: Int,
     /** Client whose photos are in this folder; null for a folder of the account. */
     val client: String? = null,
+    /** Whether the photos in its subfolders run as well; null if the frame does not offer that for this folder. */
+    val withSubfolders: Boolean? = null,
 )
 
 /** Read-only access of a manager to the catalogue. */
@@ -113,6 +115,8 @@ data class Catalog(
     val hidden: List<CatalogPhoto> = emptyList(),
     /** Photos of the clients that a manager has deleted and that the trash bin of the cloud still holds. */
     val deleted: List<CatalogPhoto> = emptyList(),
+    /** Whether older photos of large folders are missing from the list. */
+    val isExcerpt: Boolean = false,
 )
 
 @Serializable

@@ -59,11 +59,17 @@ class SettingsPatchTest {
 
     @Test
     fun `commands keep their kind in the file`() {
-        val command: FrameCommand = FrameCommand.UseFolder("/Photos/Summer", isUsed = true)
+        val command: FrameCommand = FrameCommand.UseFolder("/Photos/Summer", isUsed = true, withSubfolders = true)
         val text = LinkJson.encode(FrameCommand.serializer(), command)
-        assertEquals("""{"type":"use-folder","path":"/Photos/Summer","isUsed":true}""", text)
+        assertEquals("""{"type":"use-folder","path":"/Photos/Summer","isUsed":true,"withSubfolders":true}""", text)
         assertEquals(command, LinkJson.decode(FrameCommand.serializer(), text))
         assertNull(LinkJson.decode(FrameCommand.serializer(), """{"type":"format-disk"}"""))
         assertNull(LinkJson.decode(FrameCommand.serializer(), "no document"))
+    }
+
+    @Test
+    fun `a command without a word about subfolders leaves them as they are`() {
+        val text = """{"type":"use-folder","path":"/Photos","isUsed":true}"""
+        assertEquals(FrameCommand.UseFolder("/Photos", isUsed = true), LinkJson.decode(FrameCommand.serializer(), text))
     }
 }

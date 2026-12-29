@@ -182,7 +182,7 @@ class DavFolder(
         private val FILE_PATIENCE = 20.minutes
         private const val DEPTH_SELF = "0"
         private const val DEPTH_CHILDREN = "1"
-        private const val MAX_LISTING_BYTES = 8L * 1024L * 1024L
+        private const val MAX_LISTING_BYTES = 16L * 1024L * 1024L
         private const val ACCOUNT_FILES = "remote.php/dav/files"
         private const val PUBLIC_FILES = "public.php/dav/files"
         private const val TRASH_BIN = "remote.php/dav/trashbin"

@@ -112,7 +112,12 @@ sealed interface FrameCommand {
     /** Takes a folder of the account into the slideshow or out of it. The folder itself is not touched. */
     @Serializable
     @SerialName("use-folder")
-    data class UseFolder(val path: String, val isUsed: Boolean) : FrameCommand
+    data class UseFolder(
+        val path: String,
+        val isUsed: Boolean,
+        /** Whether its subfolders count as well; null leaves that as it is. */
+        val withSubfolders: Boolean? = null,
+    ) : FrameCommand
 
     /** Asks for the invitation of a new participant. */
     @Serializable
