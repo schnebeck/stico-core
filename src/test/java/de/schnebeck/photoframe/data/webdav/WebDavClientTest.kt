@@ -78,6 +78,22 @@ class WebDavClientTest {
     }
 
     @Test
+    fun `lists the folders at the top of the account`() = runBlocking {
+        val folder = "<d:resourcetype><d:collection/></d:resourcetype>"
+        enqueue(
+            response("", "", folder) +
+                response("Family/", "", folder) +
+                response("Summer%20%26%20Sea/", "", folder) +
+                response(".hidden/", "", folder) +
+                response("notes.txt", "text/plain"),
+        )
+        assertEquals(listOf("/Family", "/Summer & Sea"), client.folders(credentials))
+        val request = server.takeRequest()
+        assertEquals("1", request.headers["Depth"])
+        assertEquals("/cloud/remote.php/dav/files/frame/", request.url.encodedPath.trimEnd('/') + "/")
+    }
+
+    @Test
     fun `reports the status of a refused request`() {
         server.enqueue(MockResponse(code = 401))
         val error = assertThrows(HttpStatusException::class.java) {

@@ -33,6 +33,15 @@ class WebDavClient(
             ?: throw MalformedResponseException("No etag for the folder")
     }
 
+    /** Paths of the folders at the top of the account; hidden ones begin with a dot and are left out. */
+    suspend fun folders(credentials: FrameCredentials): List<String> {
+        val locator = DavLocator(credentials)
+        return propfind(credentials, locator.urlFor(""), DEPTH_CHILDREN)
+            .filter { it.isCollection }
+            .mapNotNull { locator.pathOf(it.href) }
+            .filter { it.length > 1 && !it.startsWith("/.") }
+    }
+
     /** Photos and videos directly inside [folder]. */
     suspend fun pictures(credentials: FrameCredentials, folder: String): List<RemotePicture> {
         val locator = DavLocator(credentials)
