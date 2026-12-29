@@ -25,7 +25,8 @@ private val brightDelayChoices = listOf(1, 2, 5, 10, 20, 30)
 
 /**
  * Schedule, light sensor and look of the standby state. [canSwitchOff] tells whether the device can
- * open the frame by itself in the morning, [lux] is the brightness in the room, if known.
+ * open the frame by itself in the morning, [lux] is the brightness in the room, if known. What the
+ * device needs for a night with the display off is shown by [nightNeeds].
  */
 @Composable
 fun StandbyPage(
@@ -34,6 +35,7 @@ fun StandbyPage(
     hasLightSensor: Boolean,
     canSwitchOff: Boolean,
     lux: Float? = null,
+    nightNeeds: @Composable () -> Unit = {},
 ) {
     val standby = settings.standby
     fun change(block: (StandbySettings) -> StandbySettings) =
@@ -70,6 +72,9 @@ fun StandbyPage(
             isChecked = standby.displayOff && obstacle == null,
             isEnabled = obstacle == null,
         ) { isOn -> change { it.copy(displayOff = isOn) } }
+        if (standby.displayOff && obstacle == null) {
+            nightNeeds()
+        }
     }
 
     GroupTitle(stringResource(R.string.light_title))
