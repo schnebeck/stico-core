@@ -45,7 +45,7 @@
     <string name="interlude_time">Anzeigedauer einer Seite</string>
     <string name="interlude_time_hint">Danach erscheint wieder das Foto. Jede Berührung beginnt die Zeit von vorn.</string>
     <string name="appearance_layout">Ansicht</string>
-    <string name="appearance_layout_hint">Im Fotokalender stehen Uhr, Kalender und besondere Tage neben oder unter dem Foto, je nachdem, wie es größer erscheint.</string>
+    <string name="appearance_layout_hint">Im Fotokalender haben Uhr, Kalender und besondere Tage einen festen Platz neben dem Foto, im Hochformat darunter.</string>
     <string name="layout_calendar">Fotokalender</string>
     <string name="layout_photo">Foto auf dem ganzen Bildschirm</string>
     <string name="calendar_paper">Papier</string>
@@ -56,7 +56,7 @@
     <string name="calendar_month_sheet">Monatsblatt</string>
     <string name="calendar_day_line">Tagesleiste</string>
     <string name="appearance_background">Hintergrund</string>
-    <string name="appearance_background_hint">Füllt die Fläche neben dem Bild.</string>
+    <string name="appearance_background_hint">Füllt den Platz, den ein Foto wegen seines Formats frei lässt.</string>
     <string name="background_solid">Randfarbe</string>
     <string name="background_blur">Weichgezeichnetes Bild</string>
     <string name="appearance_border">Randfarbe</string>

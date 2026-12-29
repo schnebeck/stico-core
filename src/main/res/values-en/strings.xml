@@ -45,7 +45,7 @@
     <string name="interlude_time">Time a page stays</string>
     <string name="interlude_time_hint">Then the photo comes back. Each touch starts the time again.</string>
     <string name="appearance_layout">Layout</string>
-    <string name="appearance_layout_hint">In the photo calendar, clock, calendar and special days are beside or below the photo, whichever shows it larger.</string>
+    <string name="appearance_layout_hint">In the photo calendar, clock, calendar and special days have a fixed place beside the photo, or below it on an upright display.</string>
     <string name="layout_calendar">Photo calendar</string>
     <string name="layout_photo">Photo on the whole display</string>
     <string name="calendar_paper">Paper</string>
@@ -56,7 +56,7 @@
     <string name="calendar_month_sheet">Month sheet</string>
     <string name="calendar_day_line">Day line</string>
     <string name="appearance_background">Background</string>
-    <string name="appearance_background_hint">Fills the area beside the picture.</string>
+    <string name="appearance_background_hint">Fills the space that a photo leaves free because of its format.</string>
     <string name="background_solid">Border colour</string>
     <string name="background_blur">Blurred picture</string>
     <string name="appearance_border">Border colour</string>

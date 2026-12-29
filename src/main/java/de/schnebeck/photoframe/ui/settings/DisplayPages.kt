@@ -99,7 +99,7 @@ fun AppearancePage(settings: FrameSettings, update: SettingsUpdate) {
         selected = appearance.background,
         hint = stringResource(R.string.appearance_background_hint),
     ) { style -> change { it.copy(background = style) } }
-    if (appearance.background == BackgroundStyle.SOLID && appearance.layout == FrameLayout.PHOTO) {
+    if (appearance.background == BackgroundStyle.SOLID) {
         ColorRow(stringResource(R.string.appearance_border), appearance.borderColor) { color ->
             change { it.copy(borderColor = color) }
         }
