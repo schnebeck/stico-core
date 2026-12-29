@@ -108,4 +108,16 @@
     <string name="page_overview">Overview</string>
     <string name="duration_hours">%1$d h</string>
     <string name="overlay_time">%1$s</string>
+
+    <!-- About the app -->
+    <string name="page_back">Back</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_free">Free software</string>
+    <string name="about_free_text">© 2026 Thorsten Schnebeck. The app is licensed under the GNU General Public License, version 3 or later. Everyone may use, share and change it. There is no warranty, to the extent permitted by law.</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_privacy_hint">What stays on the device, and what the app sends where</string>
+    <string name="about_privacy_file">en.md</string>
+    <string name="about_source">Source code</string>
+    <string name="about_licences">Licences</string>
+    <string name="about_licences_hint">The GNU General Public License and the licences of the libraries used</string>
 </resources>

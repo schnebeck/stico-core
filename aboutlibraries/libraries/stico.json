@@ -1,0 +1,14 @@
+{
+  "uniqueId": "de.schnebeck.photoframe:stico",
+  "name": "Stico",
+  "description": "Photo frame for Nextcloud",
+  "website": "https://github.com/schnebeck/stico-photo-frame",
+  "developers": [
+    {
+      "name": "Thorsten Schnebeck"
+    }
+  ],
+  "licenses": [
+    "stico-gpl-3.0-or-later"
+  ]
+}

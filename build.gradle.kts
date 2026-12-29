@@ -35,6 +35,11 @@ android {
     }
 }
 
+androidComponents {
+    // The apps show the same privacy policy that is published
+    onVariants { it.sources.assets?.addStaticSourceDirectory("docs/privacy") }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
@@ -54,6 +59,7 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.zxing.core)
+    implementation(libs.aboutlibraries.core)
 
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
