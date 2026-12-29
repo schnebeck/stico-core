@@ -31,6 +31,10 @@ data class FrameState(
     val notes: List<NoteState> = emptyList(),
     /** Whether videos appear in the slideshow. A frame that does not mention it knows only photos. */
     val showsVideos: Boolean = false,
+    /** Names of the photos and videos of this client that have a heart, the latest ones if there are many. */
+    val favorites: List<String> = emptyList(),
+    /** Whether the frame can bring a read note back to its display. */
+    val repeatsNotes: Boolean = false,
     /** Null if the frame does not tell. A frame without power or network cannot correct its last word. */
     val display: DisplayMode? = null,
 )

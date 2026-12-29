@@ -34,10 +34,12 @@ Aufnahmedatum, und den Geburtstagskalender mit Namen und Geburtstagen aus deinen
 verkleinerte Kopien der Fotos und unveränderte Kopien der Videos, auch mit einem darin gespeicherten Aufnahmeort. Auf
 Wunsch liest er auch einen anderen Kalender oder eigene Sprüche von einer Adresse, die du einträgst.
 
-**Was er dort schreibt.** Nur wenn du Teilnehmer einlädst, legt der Rahmen in deiner Nextcloud den Ordner
-`Stico-Photoframe` an. Darin liegen die geschickten Fotos und Videos, eine Liste aller Aufnahmen mit kleinen
-Vorschaubildern, die Einstellungen des Rahmens und für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit,
-zu der sie gelesen wurden. Dazu kommt, ob der Bildschirm des Rahmens gerade an, dunkel oder aus ist. Das zeigt die App
+**Was er dort schreibt.** Sobald du ein Foto als Lieblingsfoto markierst oder ausblendest oder jemanden einlädst, legt der
+Rahmen in deiner Nextcloud den Ordner `Stico-Photoframe` an. Darin steht, welche Fotos ein Herz haben und welche
+ausgeblendet sind, damit ein neues Tablet es übernehmen kann. Hast du Teilnehmer eingeladen, liegen dort auch die
+geschickten Fotos und Videos, eine Liste aller Aufnahmen mit kleinen Vorschaubildern, die Einstellungen des Rahmens und
+für jeden Teilnehmer Name, Rolle, seine letzten Notizen und die Zeit, zu der sie gelesen wurden, sowie die Angabe, welche
+seiner Fotos ein Herz haben. Dazu kommt, ob der Bildschirm des Rahmens gerade an, dunkel oder aus ist. Das zeigt die App
 auf dem Handy an.
 
 **Kamera.** Sie dient nur dazu, beim Einrichten einen QR-Code zu lesen. Bilder der Kamera werden weder gespeichert noch
@@ -96,8 +98,8 @@ sperrst du es am Rahmen unter *Einstellungen → Teilnehmer*.
 
 ## Wie lange etwas bleibt und wie du es löschst
 
-- **Auf dem Tablet:** *Einstellungen → Nextcloud → Verbindung trennen* löscht Zugangsdaten, Fotos und Videos. Wer
-  die App deinstalliert, löscht alles.
+- **Auf dem Tablet:** *Einstellungen → Nextcloud → Verbindung trennen* löscht Zugangsdaten, Fotos und Videos. Gelesene
+  Notizen verschwinden nach einem Jahr von selbst. Wer die App deinstalliert, löscht alles.
 - **Auf dem Handy:** *Diesen Rahmen entfernen* löscht alles, was zu diesem Rahmen gehört. Auch hier löscht das
   Deinstallieren alles.
 - **In der Nextcloud:** Geschickte Fotos und Videos bleiben, bis der Absender oder ein Verwalter sie löscht. Danach

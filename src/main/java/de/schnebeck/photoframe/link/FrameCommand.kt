@@ -77,6 +77,16 @@ sealed interface FrameCommand {
             get() = false
     }
 
+    /** Shows a note of this client once more, by the id it was left with. */
+    @Serializable
+    @SerialName("show-note")
+    data class ShowNote(val id: String) : FrameCommand {
+        override val needsManager: Boolean
+            get() = false
+        override val validity: Duration
+            get() = WAITING_TIME
+    }
+
     /** Fields to change, in the form of [SettingsPatch]. All others keep their values. */
     @Serializable
     @SerialName("change-settings")

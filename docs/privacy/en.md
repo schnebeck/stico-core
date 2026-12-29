@@ -33,10 +33,12 @@ dates, and the birthday calendar with names and birthdays from your contacts. Th
 photos and unchanged copies of the videos, including a place of recording if the video file holds one. If you enter an
 address for it, it also reads another calendar or your own quotes.
 
-**What it writes there.** Only if you invite participants does the frame create the folder `Stico-Photoframe` in
-your Nextcloud. It holds the photos and videos that were sent, a list of everything the frame shows with small previews,
-the settings of the frame and, for each participant, the name, the role, the latest notes and the time at which they
-were read. It also says whether the display of the frame is on, dark or off, which the app on the phone shows.
+**What it writes there.** As soon as you mark a photo as a favourite, hide one or invite somebody, the frame creates the
+folder `Stico-Photoframe` in your Nextcloud. It says which photos have a heart and which ones are hidden, so that a new
+tablet can take that over. If you have invited participants, the folder also holds the photos and videos that were sent,
+a list of everything the frame shows with small previews, the settings of the frame and, for each participant, the name,
+the role, the latest notes, the time at which they were read, and which of their photos have a heart. It also says whether
+the display of the frame is on, dark or off, which the app on the phone shows.
 
 **Camera.** It is used only to read a QR code during setup. Pictures of the camera are neither stored nor sent.
 
@@ -92,8 +94,8 @@ that leads only to their own area. If a phone is lost, lock it out on the frame 
 
 ## How long data is kept and how to delete it
 
-- **On the tablet:** *Settings → Nextcloud → Disconnect* deletes the access data, photos and videos. Uninstalling the
-  app deletes everything.
+- **On the tablet:** *Settings → Nextcloud → Disconnect* deletes the access data, photos and videos. Notes that have been
+  read disappear after a year. Uninstalling the app deletes everything.
 - **On the phone:** *Remove this frame* deletes everything that belongs to that frame. Uninstalling the app deletes
   everything here as well.
 - **In the Nextcloud:** Photos and videos that were sent stay until their sender or a manager deletes them. After that

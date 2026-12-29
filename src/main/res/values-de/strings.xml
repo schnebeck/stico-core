@@ -79,7 +79,7 @@
     <string name="overlay_birthdays">Geburtstage und Feiertage</string>
     <string name="overlay_birthdays_hint">Der nächste besondere Tag, heute hervorgehoben</string>
     <string name="overlay_counter">Bildzähler</string>
-    <string name="overlay_counter_hint">Nummer des Bildes in der laufenden Serie, zum Beispiel 12 / 348</string>
+    <string name="overlay_counter_hint">Nummer des Bildes in der laufenden Serie, zum Beispiel 12\u202F/\u202F348</string>
     <string name="overlay_caption">Bildunterschrift</string>
     <string name="overlay_caption_hint">Beschreibung aus den Bilddaten</string>
     <string name="overlay_position">%1$s: Zeile %2$d, Spalte %3$d</string>

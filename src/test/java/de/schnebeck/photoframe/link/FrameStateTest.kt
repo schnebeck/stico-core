@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.link
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -33,6 +34,17 @@ class FrameStateTest {
         assertEquals(state, read(""","somethingUnknown":{"a":1}"""))
         assertEquals(state, read(""","display":"a mode of a later version""""))
         assertEquals(state.copy(display = DisplayMode.DARK), read(""","display":"dark""""))
+    }
+
+    @Test
+    fun `a frame that does not mention hearts and repeated notes offers neither`() {
+        assertTrue(state.favorites.isEmpty())
+        assertFalse(state.repeatsNotes)
+        val offered = state.copy(favorites = listOf("a.jpg"), repeatsNotes = true)
+        val text = LinkJson.encode(FrameState.serializer(), offered)
+        assertEquals(offered, LinkJson.decode(FrameState.serializer(), text))
+        val command = FrameCommand.ShowNote("1")
+        assertEquals("""{"type":"show-note","id":"1"}""", LinkJson.encode(FrameCommand.serializer(), command))
     }
 
     @Test

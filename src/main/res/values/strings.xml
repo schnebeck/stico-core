@@ -79,7 +79,7 @@
     <string name="overlay_birthdays">Birthdays and holidays</string>
     <string name="overlay_birthdays_hint">The next special day, highlighted if it is today</string>
     <string name="overlay_counter">Photo counter</string>
-    <string name="overlay_counter_hint">Number of the photo in the current series, for example 12 / 348</string>
+    <string name="overlay_counter_hint">Number of the photo in the current series, for example 12\u202F/\u202F348</string>
     <string name="overlay_caption">Caption</string>
     <string name="overlay_caption_hint">Description from the picture data</string>
     <string name="overlay_position">%1$s: row %2$d, column %3$d</string>
